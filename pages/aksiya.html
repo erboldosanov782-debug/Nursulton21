@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-[#f7f7f7]">
+
+
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-8 flex items-center justify-between gap-4 h-[68px]">
+
+    <a href="../index.html" class="font-serif text-2xl font-bold text-gray-900 tracking-wide no-underline">
+      NEFF
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="./oshxona.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Кухни</a>
+      <a href="./shkaf.html"       class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Шкафы</a>
+      <a href="./yotoq.html"       class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Спальни</a>
+      <a href="./vanna.html"       class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Ванные</a>
+      <a href="./portifilio.html"  class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Портфолио</a>
+      <a href="./aksiya.html"      class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Акции</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.remove('hidden'); document.getElementById('modalOverlay').classList.add('flex')"
+        class="bg-pink-400 hover:bg-pink-300 text-gray-900 font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
+      >
+        Заказать
+      </button>
+
+      <button
+        onclick="document.getElementById('drawer').classList.remove('translate-x-full')"
+        class="flex md:hidden p-1"
+        aria-label="Открыть меню"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- MODAL -->
+<div
+  id="modalOverlay"
+  class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50"
+  onclick="if(event.target===this){ this.classList.add('hidden'); this.classList.remove('flex') }"
+>
+  <div class="bg-white rounded-2xl shadow-2xl w-[calc(100vw-16px)] max-w-md overflow-hidden">
+
+    <div class="p-8 pb-5">
+      <h2 class="font-serif text-2xl font-bold text-center mb-6 text-gray-900">Войти</h2>
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Email</label>
+      <input
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Пароль</label>
+      <input
+        type="password"
+        autocomplete="current-password"
+        placeholder="••••••••"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <button class="w-full bg-gray-900 hover:bg-gray-700 text-white font-semibold text-sm py-3 rounded-lg cursor-pointer transition-colors">
+        Войти
+      </button>
+    </div>
+
+    <div class="bg-gray-50 px-6 py-3.5 flex justify-end border-t border-gray-100">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.add('hidden'); document.getElementById('modalOverlay').classList.remove('flex')"
+        class="bg-red-600 hover:bg-red-700 text-white font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors"
+      >
+        Закрыть
+      </button>
+    </div>
+
+  </div>
+</div>
+
+  <!-- DRAWER (MOBILE MENU) -->
+  <div class="hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-[2px]" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <div class="fixed top-0 right-0 w-[280px] h-screen bg-white border-l border-black/10 z-50 p-7 transform translate-x-full transition-transform duration-300 ease-in-out" id="drawer">
+    <div class="flex justify-between items-center mb-9">
+      <h2 class="font-serif text-2xl font-black text-black">Меню</h2>
+      <button class="text-3xl text-dark hover:text-gold leading-none" onclick="closeDrawer()">×</button>
+    </div>
+    <ul class="flex flex-col gap-5">
+      <li><a href="./oshxona.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Кухни</a></li>
+      <li><a href="./shkaf.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Шкафы</a></li>
+      <li><a href="./yotoq.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Спальни</a></li>
+      <li><a href="./vanna.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Ванные</a></li>
+      <li><a href="./portifilio.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Портфолио</a></li>
+      <li><a href="./aksiya.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Акции</a></li>
+    </ul>
+  </div>
+
+<script>
+  document.getElementById('order-form')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Заявка отправлена!');
+    document.getElementById('order-dialog').close();
+    this.reset();
+  });
+</script>
+
+<section class="py-14">
+  <div class="max-w-[1200px] mx-auto px-4">
+
+    <!-- TITLE -->
+    <h1 class="text-[62px] leading-none font-light uppercase text-[#1f1f1f] mb-12">
+      АКЦИИ И СКИДКИ НА КУХНИ
+    </h1>
+
+    <!-- ACCORDION -->
+    <div
+      id="sale-accordion"
+      data-accordion="collapse"
+      class="border-t border-[#e5e5e5]"
+    >
+
+      <!-- ITEM 1 -->
+      <h2 id="sale-heading-1">
+        <button
+          type="button"
+          class="flex flex-col lg:flex-row lg:items-center gap-6 w-full py-7 border-b border-[#e5e5e5] text-left"
+          data-accordion-target="#sale-body-1"
+          aria-expanded="true"
+          aria-controls="sale-body-1"
+        >
+          <!-- DATE -->
+          <div class="w-[110px] shrink-0">
+            <p class="text-[22px] leading-none text-[#1f1f1f]">
+              01—31.01
+            </p>
+            <p class="text-[11px] text-[#8c8c8c] mt-2 leading-[16px]">
+              Срок <br>
+              действия <br>
+              акции
+            </p>
+          </div>
+
+          <!-- IMAGE -->
+          <img
+            src="../images/0b79d09ee1575b71035f5a76d7ffbf4eaf3e2089.jpg"
+            alt=""
+            class="w-[140px] h-[84px] object-cover rounded-[6px]"
+          >
+
+          <!-- TEXT -->
+          <div class="flex-1">
+            <h2 class="text-[30px] font-light text-[#1f1f1f] mb-3">
+              2+2: варочная панель и вытяжка в подарок
+            </h2>
+            <p class="text-[12px] text-[#8c8c8c]">
+              Дарим технику при покупке кухни «NEFF»
+            </p>
+          </div>
+
+          <!-- ICON -->
+          <div class="w-[46px] h-[46px] rounded-full border border-[#d9d9d9] flex items-center justify-center text-[#00B9BE] text-[22px]">
+            +
+          </div>
+        </button>
+      </h2>
+
+      <div
+        id="sale-body-1"
+        class="hidden"
+        aria-labelledby="sale-heading-1"
+      >
+        <div class="pb-8 pl-0 lg:pl-[280px]">
+          <p class="text-[14px] leading-[24px] text-[#666] max-w-[700px]">
+            При заказе кухни вы получаете варочную панель
+            и вытяжку бесплатно. Акция действует
+            до конца месяца и распространяется
+            на все кухни бренда «NEFF».
+          </p>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <h2 id="sale-heading-2">
+        <button
+          type="button"
+          class="flex flex-col lg:flex-row lg:items-center gap-6 w-full py-7 border-b border-[#e5e5e5] text-left"
+          data-accordion-target="#sale-body-2"
+          aria-expanded="false"
+          aria-controls="sale-body-2"
+        >
+          <div class="w-[110px] shrink-0"></div>
+          <img
+            src="../images/0ba08112f33c16a6bd995fbae0dde8cb025bd69f.jpg"
+            alt=""
+            class="w-[140px] h-[84px] object-cover rounded-[6px]"
+          >
+          <div class="flex-1">
+            <h2 class="text-[30px] font-light text-[#1f1f1f] mb-3">
+              Суперрассрочка 0/0/12
+            </h2>
+            <p class="text-[12px] text-[#8c8c8c]">
+              Мебель «NEFF» без переплат на 12 месяцев
+            </p>
+          </div>
+          <div class="w-[46px] h-[46px] rounded-full border border-[#d9d9d9] flex items-center justify-center text-[#00B9BE] text-[22px]">
+            +
+          </div>
+        </button>
+      </h2>
+
+      <div
+        id="sale-body-2"
+        class="hidden"
+        aria-labelledby="sale-heading-2"
+      >
+        <div class="pb-8 pl-0 lg:pl-[280px]">
+          <p class="text-[14px] leading-[24px] text-[#666] max-w-[700px]">
+            Оформите кухню в рассрочку
+            без первоначального взноса и переплат
+            сроком до 12 месяцев.
+          </p>
+        </div>
+      </div>
+
+      <!-- ITEM 3 -->
+      <h2 id="sale-heading-3">
+        <button
+          type="button"
+          class="flex flex-col lg:flex-row lg:items-center gap-6 w-full py-7 border-b border-[#e5e5e5] text-left"
+          data-accordion-target="#sale-body-3"
+          aria-expanded="false"
+          aria-controls="sale-body-3"
+        >
+          <div class="w-[110px] shrink-0"></div>
+          <img
+            src="../images/0b79d09ee1575b71035f5a76d7ffbf4eaf3e2089.jpg"
+            alt=""
+            class="w-[140px] h-[84px] object-cover rounded-[6px]"
+          >
+          <div class="flex-1">
+            <h2 class="text-[30px] font-light text-[#1f1f1f] mb-3">
+              Кухня и техника: вместе выгодно!
+            </h2>
+            <p class="text-[12px] text-[#8c8c8c]">
+              Больше техники — больше скидка на кухню
+            </p>
+          </div>
+          <div class="w-[46px] h-[46px] rounded-full border border-[#d9d9d9] flex items-center justify-center text-[#00B9BE] text-[22px]">
+            +
+          </div>
+        </button>
+      </h2>
+
+      <div
+        id="sale-body-3"
+        class="hidden"
+        aria-labelledby="sale-heading-3"
+      >
+        <div class="pb-8 pl-0 lg:pl-[280px]">
+          <p class="text-[14px] leading-[24px] text-[#666] max-w-[700px]">
+            При покупке кухни вместе с техникой
+            вы получаете дополнительные скидки
+            и специальные условия.
+          </p>
+        </div>
+      </div>
+
+      <!-- ITEM 4 -->
+      <h2 id="sale-heading-4">
+        <button
+          type="button"
+          class="flex flex-col lg:flex-row lg:items-center gap-6 w-full py-7 border-b border-[#e5e5e5] text-left"
+          data-accordion-target="#sale-body-4"
+          aria-expanded="false"
+          aria-controls="sale-body-4"
+        >
+          <div class="w-[110px] shrink-0"></div>
+          <img
+            src="../images/0ba08112f33c16a6bd995fbae0dde8cb025bd69f.jpg"
+            alt=""
+            class="w-[140px] h-[84px] object-cover rounded-[6px]"
+          >
+          <div class="flex-1">
+            <h2 class="text-[30px] font-light text-[#1f1f1f] mb-3">
+              2+2: варочная панель и вытяжка в подарок
+            </h2>
+            <p class="text-[12px] text-[#8c8c8c]">
+              Дарим технику при покупке кухни «NEFF»
+            </p>
+          </div>
+          <div class="w-[46px] h-[46px] rounded-full border border-[#d9d9d9] flex items-center justify-center text-[#00B9BE] text-[22px]">
+            +
+          </div>
+        </button>
+      </h2>
+
+      <div
+        id="sale-body-4"
+        class="hidden"
+        aria-labelledby="sale-heading-4"
+      >
+        <div class="pb-8 pl-0 lg:pl-[280px]">
+          <p class="text-[14px] leading-[24px] text-[#666] max-w-[700px]">
+            Получите комплект техники в подарок
+            при заказе кухни в период акции.
+          </p>
+        </div>
+      </div>
+
+      <!-- ITEM 5 -->
+      <h2 id="sale-heading-5">
+        <button
+          type="button"
+          class="flex flex-col lg:flex-row lg:items-center gap-6 w-full py-7 border-b border-[#e5e5e5] text-left"
+          data-accordion-target="#sale-body-5"
+          aria-expanded="false"
+          aria-controls="sale-body-5"
+        >
+          <div class="w-[110px] shrink-0"></div>
+          <img
+            src="../images/0b79d09ee1575b71035f5a76d7ffbf4eaf3e2089.jpg"
+            alt=""
+            class="w-[140px] h-[84px] object-cover rounded-[6px]"
+          >
+          <div class="flex-1">
+            <h2 class="text-[30px] font-light text-[#1f1f1f] mb-3">
+              Суперрассрочка 0/0/12
+            </h2>
+            <p class="text-[12px] text-[#8c8c8c]">
+              Мебель «NEFF» без переплат на 12 месяцев
+            </p>
+          </div>
+          <div class="w-[46px] h-[46px] rounded-full border border-[#d9d9d9] flex items-center justify-center text-[#00B9BE] text-[22px]">
+            +
+          </div>
+        </button>
+      </h2>
+
+      <div
+        id="sale-body-5"
+        class="hidden"
+        aria-labelledby="sale-heading-5"
+      >
+        <div class="pb-8 pl-0 lg:pl-[280px]">
+          <p class="text-[14px] leading-[24px] text-[#666] max-w-[700px]">
+            Рассрочка доступна без переплат
+            и первоначального взноса.
+          </p>
+        </div>
+      </div>
+
+      <!-- ITEM 6 -->
+      <h2 id="sale-heading-6">
+        <button
+          type="button"
+          class="flex flex-col lg:flex-row lg:items-center gap-6 w-full py-7 border-b border-[#e5e5e5] text-left"
+          data-accordion-target="#sale-body-6"
+          aria-expanded="false"
+          aria-controls="sale-body-6"
+        >
+          <div class="w-[110px] shrink-0"></div>
+          <img
+            src="../images/0ba08112f33c16a6bd995fbae0dde8cb025bd69f.jpg"
+            alt=""
+            class="w-[140px] h-[84px] object-cover rounded-[6px]"
+          >
+          <div class="flex-1">
+            <h2 class="text-[30px] font-light text-[#1f1f1f] mb-3">
+              Кухня и техника: вместе выгодно!
+            </h2>
+            <p class="text-[12px] text-[#8c8c8c]">
+              Больше техники — больше скидка на кухню
+            </p>
+          </div>
+          <div class="w-[46px] h-[46px] rounded-full border border-[#d9d9d9] flex items-center justify-center text-[#00B9BE] text-[22px]">
+            +
+          </div>
+        </button>
+      </h2>
+
+      <div
+        id="sale-body-6"
+        class="hidden"
+        aria-labelledby="sale-heading-6"
+      >
+        <div class="pb-8 pl-0 lg:pl-[280px]">
+          <p class="text-[14px] leading-[24px] text-[#666] max-w-[700px]">
+            Дополнительные скидки при покупке
+            кухни и техники одновременно.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<div class="max-w-[1200px] mx-auto px-4 py-8">
+
+  <h1 class="text-5xl font-light uppercase mb-10">
+    Адреса
+  </h1>
+
+  <div class="border border-gray-200 bg-white rounded-xl p-6 flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
+
+    <div class="flex flex-col sm:flex-row gap-5">
+      <div class="w-[180px] h-[100px] rounded-lg overflow-hidden shrink-0">
+        <img 
+          src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop"
+          class="w-full h-full object-cover"
+          alt=""
+        >
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-light mb-2">
+          Студия на Варшавском
+        </h2>
+
+        <div class="flex gap-2 mb-4">
+          <span class="bg-cyan-500 text-white text-xs px-3 py-1 rounded-full">
+            3D тур
+          </span>
+          <span class="border border-cyan-500 text-cyan-500 text-xs px-3 py-1 rounded-full">
+            OPEN
+          </span>
+        </div>
+
+        <p class="text-sm text-gray-500">
+          Варшавское ш., д. 87
+        </p>
+        <p class="text-sm text-gray-500">
+          м. Варшавская
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-10">
+      <div class="text-sm text-gray-500 leading-7">
+        <p>Пн-Вс: 10:00 – 22:00</p>
+        <p>+998 95 111 11 11</p>
+        <p>+998 95 222 22 22</p>
+      </div>
+      <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition cursor-pointer">
+        →
+      </button>
+    </div>
+  </div>
+
+  <div class="flex justify-center mt-8">
+    <button class="border border-cyan-500 text-cyan-500 px-12 py-3 rounded-lg hover:bg-cyan-500 hover:text-white transition cursor-pointer">
+      Все студии
+    </button>
+  </div>
+
+  <!-- DESIGN PROJECT FORM SECTION (O'ZGARTIRILGAN VA TO'LIQ TUZATILGAN QISM) -->
+  <div class="relative mt-16 rounded-xl overflow-hidden min-h-[600px] flex items-center justify-between p-8 md:p-12">
+    
+    <!-- Orqa fondagi rasma -->
+    <img 
+      src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1600&auto=format&fit=crop"
+      class="absolute inset-0 w-full h-full object-cover z-0"
+      alt=""
+    >
+    <!-- Qorong'ulatish effekti -->
+    <div class="absolute inset-0 bg-black/40 z-10"></div>
+
+    <!-- Sarlavha qismi -->
+    <div class="relative z-20 max-w-[450px] text-white">
+      <h2 class="text-4xl md:text-5xl font-light leading-[1.15] tracking-wide">
+        Получите <br>
+        бесплатный <br>
+        дизайн-проект
+      </h2>
+    </div>
+
+    <!-- Oq forma bloki (Rasm ichida mukammal joylashishi uchun top-1/2 o'chirildi va flex-grid ishlatildi) -->
+    <div class="relative z-20 bg-white w-full max-w-[420px] rounded-xl p-8 shadow-2xl my-auto">
+      <div class="space-y-5">
+
+        <div>
+          <label class="text-xs font-medium text-gray-400 block mb-1">Имя</label>
+          <input 
+            type="text"
+            placeholder="Ваше имя"
+            class="w-full border-b border-gray-300 py-2 outline-none focus:border-cyan-500 transition-colors bg-transparent text-gray-900 placeholder-gray-300"
+          >
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-gray-400 block mb-1">Телефон</label>
+          <input 
+            type="text"
+            placeholder="+7 (000) 000-00-00"
+            class="w-full border-b border-gray-300 py-2 outline-none focus:border-cyan-500 transition-colors bg-transparent text-gray-900 placeholder-gray-300"
+          >
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-gray-400 block mb-1">Город</label>
+          <select class="w-full border-b border-gray-300 py-2 outline-none focus:border-cyan-500 transition-colors bg-transparent text-gray-900 cursor-pointer appearance-none pr-4 bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23a0aec0%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E')] bg-[length:10px_10px] bg-[right_0_center] bg-no-repeat">
+            <option>Москва</option>
+            <option>Ташкент</option>
+            <option>Самарканд</option>
+          </select>
+        </div>
+
+        <div class="flex items-start gap-2 pt-2">
+          <input type="checkbox" id="agree-policy" class="mt-1 accent-cyan-500 cursor-pointer w-4 h-4 rounded border-gray-300">
+          <label for="agree-policy" class="text-[11px] text-gray-400 leading-4 cursor-pointer select-none">
+            Согласен с обработкой персональных данных в соответствии с Политикой
+          </label>
+        </div>
+
+        <button class="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-medium px-8 py-3.5 rounded-lg transition-all shadow-md shadow-cyan-500/20 cursor-pointer active:scale-[0.99]">
+          Отправить заявку
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-20 border-t border-gray-200 pt-10">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-10">
+
+      <div>
+        <h3 class="text-3xl font-light text-cyan-500 mb-4">
+          NEFF
+        </h3>
+        <p class="text-gray-400 text-sm mb-6">
+          Кухни и техника
+        </p>
+        <p class="text-2xl font-light">
+          8 800 100 31 31
+        </p>
+        <button class="mt-5 bg-cyan-500 text-white px-6 py-3 rounded-lg cursor-pointer hover:bg-cyan-600 transition-colors">
+          Задать вопрос
+        </button>
+      </div>
+
+      <div>
+        <h4 class="uppercase text-sm text-gray-400 mb-4">Кухни</h4>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-cyan-500">Современные</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Классические</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Кухни на заказ</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Мебель для кухни</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="uppercase text-sm text-gray-400 mb-4">Шкафы</h4>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-cyan-500">Встроенные</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Лофт</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Отдельные</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Для спальни</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="uppercase text-sm text-gray-400 mb-4">Дизайн</h4>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-cyan-500">Дизайн-проект</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Готовые стили</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Эскизы</a></li>
+          <li><a href="#" class="hover:text-cyan-500">3D-визуализация</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="uppercase text-sm text-gray-400 mb-4">Салоны</h4>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-cyan-500">Все адреса</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Отзывы</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Контакты</a></li>
+          <li><a href="#" class="hover:text-cyan-500">Поддержка</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-gray-200 mt-10 pt-6 text-xs text-gray-400 leading-6">
+      © 2026 NEFF. Все права защищены.  
+      Политика конфиденциальности.
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+<script src="../js/main.js"></script>
+
+</body>
+</html>

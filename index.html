@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>«NEFF» — Кухни и мебель на заказ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background: #f5f2ee; }
+
+    /* LOADER */
+    #loader {
+      position: fixed; inset: 0; background: #fff; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #loader.hide { opacity: 0; visibility: hidden; }
+    .loader-bar { margin-top: 24px; width: min(200px, 60vw); height: 2px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
+    .loader-bar-inner { height: 100%; background: #06b6d4; border-radius: 99px; animation: loadbar 0.8s ease-in-out forwards; }
+    @keyframes loadbar { 0% { width: 0%; } 100% { width: 100%; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    body > *:not(#loader) { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    body.loaded > *:not(#loader) { opacity: 1; transform: translateY(0); }
+
+    /* TABS & CARDS */
+    .tab-btn { position: relative; transition: color 0.2s; }
+    .tab-btn::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: #2d2926; transform: scaleX(0); transition: transform 0.25s ease; }
+    .tab-btn.active::after { transform: scaleX(1); }
+    .tab-btn.active { color: #2d2926; font-weight: 500; }
+    .card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.10); }
+    .card-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* CAROUSEL */
+    .slide { display: none; }
+    .slide.active { display: block; }
+
+    * { min-width: 0; word-break: break-word; }
+  </style>
+</head>
+<body class="text-gray-800">
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="text-[clamp(2rem,8vw,4rem)] font-light text-cyan-500 tracking-[0.2em] animate-[pulse_1.2s_ease-in-out_infinite]">NEFF</div>
+  <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+  <p class="mt-4 text-gray-400 text-xs tracking-widest uppercase">Загрузка...</p>
+</div>
+
+<!-- HEADER -->
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between h-[68px]">
+
+    <!-- Logo -->
+    <a href="./index.html">
+      <img src="./images/neff.png" alt="NEFF" class="h-10">
+    </a>
+
+    <!-- Desktop Menu -->
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="./pages/oshxona.html" class="text-sm text-gray-500 hover:text-black">Кухни</a>
+      <a href="./pages/shkaf.html" class="text-sm text-gray-500 hover:text-black">Шкафы</a>
+      <a href="./pages/yotoq.html" class="text-sm text-gray-500 hover:text-black">Спальни</a>
+      <a href="./pages/vanna.html" class="text-sm text-gray-500 hover:text-black">Ванные</a>
+      <a href="./pages/portifilio.html" class="text-sm text-gray-500 hover:text-black">Портфолио</a>
+      <a href="./pages/aksiya.html" class="text-sm text-gray-500 hover:text-black">Акции</a>
+    </nav>
+
+    <!-- Right Side -->
+    <div class="flex items-center gap-3">
+<div class="flex items-center gap-3">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.remove('hidden'); document.getElementById('modalOverlay').classList.add('flex')"
+        class="bg-pink-400 hover:bg-pink-300 text-gray-900 font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
+      >
+        Заказать
+      </button>
+
+      <button
+        onclick="document.getElementById('drawer').classList.remove('translate-x-full')"
+        class="flex md:hidden p-1"
+        aria-label="Открыть меню"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+     
+
+      <!-- Burger -->
+      <button
+        type="button"
+        class="md:hidden text-gray-700"
+        data-drawer-target="mobile-menu"
+        data-drawer-show="mobile-menu"
+        aria-controls="mobile-menu">
+
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16">
+          </path>
+        </svg>
+      </button>
+
+    </div>
+
+  </div>
+</header>
+
+<div
+  id="modalOverlay"
+  class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50"
+  onclick="if(event.target===this){ this.classList.add('hidden'); this.classList.remove('flex') }"
+>
+  <div class="bg-white rounded-2xl shadow-2xl w-[calc(100vw-16px)] max-w-md overflow-hidden">
+
+    <div class="p-8 pb-5">
+      <h2 class="font-serif text-2xl font-bold text-center mb-6 text-gray-900">Войти</h2>
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Email</label>
+      <input
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Пароль</label>
+      <input
+        type="password"
+        autocomplete="current-password"
+        placeholder="••••••••"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <button class="w-full bg-gray-900 hover:bg-gray-700 text-white font-semibold text-sm py-3 rounded-lg cursor-pointer transition-colors">
+        Войти
+      </button>
+    </div>
+
+    <div class="bg-gray-50 px-6 py-3.5 flex justify-end border-t border-gray-100">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.add('hidden'); document.getElementById('modalOverlay').classList.remove('flex')"
+        class="bg-red-600 hover:bg-red-700 text-white font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors"
+      >
+        Закрыть
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Drawer -->
+<div id="mobile-menu"
+     class="fixed top-0 left-0 z-50 h-screen w-80 p-6 overflow-y-auto transition-transform -translate-x-full bg-white border-r border-gray-200"
+     tabindex="-1">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-8">
+
+    <h2 class="text-2xl font-bold">
+      NEFF
+    </h2>
+
+    <button
+      type="button"
+      data-drawer-hide="mobile-menu"
+      aria-controls="mobile-menu"
+      class="text-gray-500 hover:text-black">
+
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12">
+        </path>
+      </svg>
+
+    </button>
+
+  </div>
+
+  <!-- Menu -->
+  <nav class="flex flex-col gap-5">
+
+    <a href="./pages/oshxona.html"
+       class="text-lg text-gray-700 hover:text-cyan-500">
+      Кухни
+    </a>
+
+    <a href="./pages/shkaf.html"
+       class="text-lg text-gray-700 hover:text-cyan-500">
+      Шкафы
+    </a>
+
+    <a href="./pages/yotoq.html"
+       class="text-lg text-gray-700 hover:text-cyan-500">
+      Спальни
+    </a>
+
+    <a href="./pages/vanna.html"
+       class="text-lg text-gray-700 hover:text-cyan-500">
+      Ванные
+    </a>
+
+    <a href="./pages/portifilio.html"
+       class="text-lg text-gray-700 hover:text-cyan-500">
+      Портфолио
+    </a>
+
+    <a href="./pages/aksiya.html"
+       class="text-lg text-gray-700 hover:text-cyan-500">
+      Акции
+    </a>
+
+  </nav>
+
+</div>
+
+<!-- Flowbite -->
+<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- HERO -->
+<section class="py-6 sm:py-10">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-5">
+    <div class="grid lg:grid-cols-2 gap-6 sm:gap-10 items-center">
+      <div>
+        <h1 class="text-3xl sm:text-5xl font-light leading-tight" style="font-family:'Playfair Display',serif">СУПЕРРАССРОЧКА</h1>
+        <h2 class="text-2xl sm:text-4xl mt-1 font-light">0/0/12</h2>
+        <div class="mt-6 sm:mt-10">
+          <p class="text-3xl sm:text-5xl font-light">80 458</p>
+          <p class="text-gray-500 mt-1 text-sm sm:text-base">моделей мебели</p>
+        </div>
+        <div class="mt-6 sm:mt-10 max-w-[500px]">
+          <h3 class="text-xl sm:text-3xl font-light">Кухни на заказ от фабрики «NEFF»</h3>
+          <p class="text-gray-500 mt-3 sm:mt-5 leading-7 text-sm sm:text-base">Более 15 лет на рынке. Изготавливаем мебель по индивидуальному проекту из качественных материалов.</p>
+          <button class="mt-5 sm:mt-8 bg-cyan-500 hover:bg-cyan-600 text-white px-6 py-3 rounded-xl transition text-sm sm:text-base cursor-pointer">Бесплатный дизайн проект</button>
+        </div>
+      </div>
+      <!-- CAROUSEL -->
+      <div class="relative w-full rounded-2xl overflow-hidden shadow-lg">
+        <div id="carouselContainer" class="relative h-[220px] sm:h-[400px] lg:h-[500px]">
+          <div class="slide active absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200" class="w-full h-full object-cover" alt="Интерьер 1">
+          </div>
+          <div class="slide absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1200" class="w-full h-full object-cover" alt="Интерьер 2">
+          </div>
+        </div>
+        <button onclick="changeSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-white/80 shadow hover:bg-white transition cursor-pointer">←</button>
+        <button onclick="changeSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-white/80 shadow hover:bg-white transition cursor-pointer">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+  <p class="text-xs tracking-widest text-gray-400 uppercase mb-1">Каталог мебели</p>
+  <h2 class="text-3xl sm:text-4xl font-light mb-6" style="font-family:'Playfair Display',serif">Обустройте свой дом</h2>
+
+  <div class="border-b border-stone-300 flex gap-1 mb-8 overflow-x-auto">
+    <button onclick="switchTab('kuhni', this)" class="tab-btn active px-6 py-3 text-sm text-stone-400 whitespace-nowrap cursor-pointer">Кухни</button>
+    <button onclick="switchTab('shkafy', this)" class="tab-btn px-6 py-3 text-sm text-stone-400 whitespace-nowrap cursor-pointer">Шкафы</button>
+    <button onclick="switchTab('vannye', this)" class="tab-btn px-6 py-3 text-sm text-stone-400 whitespace-nowrap cursor-pointer">Ванные</button>
+    <button onclick="switchTab('divany', this)" class="tab-btn px-6 py-3 text-sm text-stone-400 whitespace-nowrap cursor-pointer">Диваны</button>
+  </div>
+
+  <!-- Panels -->
+  <div>
+    <div id="tab-kuhni" class="tab-panel active grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Кухня Модерн"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Кухня «Модерн»</h3>
+        <p class="text-sm text-stone-400 mb-3">Минималистичный стиль, белые фасады</p>
+        <p class="text-base font-medium text-stone-800">$1 200</p></div>
+      </div>
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=600&q=80" alt="Кухня Классика"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Кухня «Классика»</h3>
+        <p class="text-sm text-stone-400 mb-3">Дерево + матовые поверхности</p>
+        <p class="text-base font-medium text-stone-800">$2 100</p></div>
+      </div>
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600&q=80" alt="Кухня Лофт"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Кухня «Лофт»</h3>
+        <p class="text-sm text-stone-400 mb-3">Металл и дерево, открытые полки</p>
+        <p class="text-base font-medium text-stone-800">$1 750</p></div>
+      </div>
+    </div>
+
+    <div id="tab-shkafy" class="tab-panel grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=600&q=80" alt="Шкаф купе"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Шкаф-купе «Слим»</h3>
+        <p class="text-sm text-stone-400 mb-3">Зеркальные двери, 2 секции</p>
+        <p class="text-base font-medium text-stone-800">$480</p></div>
+      </div>
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Шкаф Уют"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Шкаф «Уют»</h3>
+        <p class="text-sm text-stone-400 mb-3">Распашные двери, мягкая отделка</p>
+        <p class="text-base font-medium text-stone-800">$350</p></div>
+      </div>
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=600&q=80" alt="Гардеробная"/>
+        <div class="p-5"><span class="text-xs bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full">Под заказ</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Гардеробная система</h3>
+        <p class="text-sm text-stone-400 mb-3">Модульная, под заказ</p>
+        <p class="text-base font-medium text-stone-800">$900+</p></div>
+      </div>
+    </div>
+
+    <div id="tab-vannye" class="tab-panel grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80" alt="Тумба Aqua"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Тумба «Aqua»</h3>
+        <p class="text-sm text-stone-400 mb-3">Влагостойкое МДФ, 2 ящика</p>
+        <p class="text-base font-medium text-stone-800">$220</p></div>
+      </div>
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80" alt="Пенал Марин"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Пенал «Марин»</h3>
+        <p class="text-sm text-stone-400 mb-3">Узкий, высокий, белый глянец</p>
+        <p class="text-base font-medium text-stone-800">$180</p></div>
+      </div>
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=600&q=80" alt="Зеркало шкаф"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Зеркало-шкаф</h3>
+        <p class="text-sm text-stone-400 mb-3">Подсветка, 3 полки внутри</p>
+        <p class="text-base font-medium text-stone-800">$310</p></div>
+      </div>
+    </div>
+
+    <div id="tab-divany" class="tab-panel grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Диван Комфорт"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Диван «Комфорт»</h3>
+        <p class="text-sm text-stone-400 mb-3">Угловой, велюр, раскладной</p>
+        <p class="text-base font-medium text-stone-800">$650</p></div>
+      </div>
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600&q=80" alt="Диван Прямой"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Диван «Прямой»</h3>
+        <p class="text-sm text-stone-400 mb-3">3 местный, экокожа, серый</p>
+        <p class="text-base font-medium text-stone-800">$420</p></div>
+      </div>
+      <div class="card bg-white rounded-2xl overflow-hidden border border-stone-100">
+        <img class="card-img" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=600&q=80" alt="Диван Люкс"/>
+        <div class="p-5"><span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">В наличии</span>
+        <h3 class="text-base font-medium text-stone-800 mt-2 mb-1">Диван-кровать «Люкс»</h3>
+        <p class="text-sm text-stone-400 mb-3">Ортопедический матрас, ящик</p>
+        <p class="text-base font-medium text-stone-800">$880</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="py-10 sm:py-20">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-5">
+    <h2 class="text-3xl sm:text-5xl font-light mb-6 sm:mb-10" style="font-family:'Playfair Display',serif">ПОРТФОЛИО</h2>
+    <div class="grid sm:grid-cols-2 gap-4 sm:gap-8">
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800" class="w-full h-[200px] sm:h-[400px] object-cover" alt="Проект 1">
+        <div class="p-6 sm:p-8"><h3 class="text-2xl sm:text-4xl font-light">Antro Dominica Adele</h3><p class="mt-3 text-gray-500">Кухня для Ксении Собчак</p></div>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=800" class="w-full h-[200px] sm:h-[400px] object-cover" alt="Проект 2">
+        <div class="p-6 sm:p-8"><h3 class="text-2xl sm:text-4xl font-light">Vector</h3><p class="mt-3 text-gray-500">Место, где рождается энергия</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="py-10 sm:py-20">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-5">
+    <h2 class="text-3xl sm:text-5xl font-light mb-6 sm:mb-10" style="font-family:'Playfair Display',serif">ПРОЦЕСС</h2>
+    <div class="border-t border-gray-200">
+      <button onclick="toggleAccordion('a1', this)" class="flex justify-between items-center w-full py-5 border-b text-left gap-2 focus:outline-none cursor-pointer">
+        <span class="text-xl sm:text-2xl font-light">01. Бесплатный замер</span>
+        <span class="text-cyan-500 text-2xl sm:text-3xl shrink-0 acc-icon">+</span>
+      </button>
+      <div id="a1" class="hidden"><p class="pb-5 pt-2 text-gray-500 max-w-[700px]">Наш специалист приедет в удобное время и сделает точные замеры помещения абсолютно бесплатно.</p></div>
+      
+      <button onclick="toggleAccordion('a2', this)" class="flex justify-between items-center w-full py-5 border-b text-left gap-2 focus:outline-none cursor-pointer">
+        <span class="text-xl sm:text-2xl font-light">02. Дизайн проект</span>
+        <span class="text-cyan-500 text-2xl sm:text-3xl shrink-0 acc-icon">+</span>
+      </button>
+      <div id="a2" class="hidden"><p class="pb-5 pt-2 text-gray-500 max-w-[700px]">Создаем индивидуальную 3D визуализацию мебели с учетом всех ваших пожеланий и особенностей планировки.</p></div>
+      
+      <button onclick="toggleAccordion('a3', this)" class="flex justify-between items-center w-full py-5 border-b text-left gap-2 focus:outline-none cursor-pointer">
+        <span class="text-xl sm:text-2xl font-light">03. Производство</span>
+        <span class="text-cyan-500 text-2xl sm:text-3xl shrink-0 acc-icon">+</span>
+      </button>
+      <div id="a3" class="hidden"><p class="pb-5 pt-2 text-gray-500 max-w-[700px]">Изготавливаем мебель на собственном высокотехнологичном производстве в срок от 14 дней.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- АКЦИИ -->
+<section class="max-w-[1400px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  <h2 class="text-3xl sm:text-5xl font-light uppercase mb-6 sm:mb-10" style="font-family:'Playfair Display',serif">Акции</h2>
+  <div class="space-y-5">
+    <div class="flex items-center justify-between border-b pb-5 gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=120&h=80&fit=crop" class="w-24 h-16 object-cover rounded shrink-0" alt="Акция 1"/>
+        <div><h3 class="font-medium mb-1">2+2: варочная панель в подарок</h3><p class="text-gray-500 text-sm">Дарим технику при покупке кухни</p></div>
+      </div>
+      <button class="w-10 h-10 rounded-full border flex items-center justify-center hover:bg-gray-100 shrink-0 cursor-pointer">→</button>
+    </div>
+    <div class="flex items-center justify-between border-b pb-5 gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=120&h=80&fit=crop" class="w-24 h-16 object-cover rounded shrink-0" alt="Акция 2"/>
+        <div><h3 class="font-medium mb-1">Суперрассрочка 0/0/12</h3><p class="text-gray-500 text-sm">Мебель без переплат</p></div>
+      </div>
+      <button class="w-10 h-10 rounded-full border flex items-center justify-center hover:bg-gray-100 shrink-0 cursor-pointer">→</button>
+    </div>
+  </div>
+  <div class="text-center mt-8 sm:mt-10">
+    <button class="border border-cyan-400 text-cyan-500 px-10 py-3 rounded hover:bg-cyan-50 transition cursor-pointer">ВСЕ АКЦИИ</button>
+  </div>
+</section>
+
+<!-- WHY NEFF -->
+<section class="max-w-[1400px] mx-auto px-4 sm:px-6 py-8 sm:py-16">
+  <div class="relative overflow-hidden rounded-xl">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=1400" class="w-full h-[350px] sm:h-[600px] object-cover" alt="Кухня NEFF"/>
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute inset-0 p-6 sm:p-10 text-white flex flex-col sm:grid sm:grid-cols-2 gap-6 items-center">
+      <div class="flex flex-col justify-between gap-6">
+        <h2 class="text-2xl sm:text-5xl font-light leading-tight">Почему кухню стоит заказать в «NEFF»?</h2>
+        <a href="#form-section" class="bg-cyan-400 hover:bg-cyan-500 transition text-white px-6 py-3 rounded w-fit font-medium cursor-pointer text-center">ОСТАВИТЬ ЗАЯВКУ</a>
+      </div>
+      <div class="grid grid-cols-2 gap-4 sm:gap-6">
+        <div class="border-l border-white/30 pl-4"><h3 class="text-lg sm:text-2xl mb-2">15 лет на рынке</h3><p class="text-white/80 text-sm hidden sm:block">Изготавливаем мебель по индивидуальному проекту</p></div>
+        <div class="border-l border-white/30 pl-4"><h3 class="text-lg sm:text-2xl mb-2">Гарантия 2 года</h3><p class="text-white/80 text-sm hidden sm:block">Используем качественные материалы</p></div>
+        <div class="border-l border-white/30 pl-4"><h3 class="text-lg sm:text-2xl mb-2">14 дней</h3><p class="text-white/80 text-sm hidden sm:block">Быстрое изготовление мебели</p></div>
+        <div class="border-l border-white/30 pl-4"><h3 class="text-lg sm:text-2xl mb-2">Высокое качество</h3><p class="text-white/80 text-sm hidden sm:block">Надежная фурнитура и премиум материалы</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section class="bg-gray-900 py-10 sm:py-16">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 sm:mb-12">
+      <h2 class="text-3xl sm:text-5xl font-light uppercase text-white" style="font-family:'Playfair Display',serif">Отзывы</h2>
+      <button class="border border-cyan-400 text-cyan-400 px-6 py-3 rounded hover:bg-cyan-400 hover:text-white transition w-fit cursor-pointer">ВСЕ ОТЗЫВЫ</button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-gray-800 rounded-2xl overflow-hidden flex flex-col">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=250&fit=crop" class="w-full h-48 object-cover" alt="Отзыв Иван"/>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full bg-cyan-500 flex items-center justify-center text-white font-semibold text-sm shrink-0">ИП</div>
+            <div><p class="text-white font-medium">Иван Пышненко</p><p class="text-gray-400 text-xs">Москва</p></div>
+            <span class="ml-auto text-cyan-400 text-sm">★★★★★</span>
+          </div>
+          <p class="text-gray-300 text-sm leading-6 flex-1">Благодарим за профессиональный подход и качественную мебель. Кухня получилась именно такой, как мы хотели!</p>
+          <p class="text-gray-500 text-xs mt-3">12 марта 2024</p>
+        </div>
+      </div>
+      <div class="bg-gray-800 rounded-2xl overflow-hidden flex flex-col">
+        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&h=250&fit=crop" class="w-full h-48 object-cover" alt="Отзыв Анна"/>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full bg-pink-400 flex items-center justify-center text-white font-semibold text-sm shrink-0">АК</div>
+            <div><p class="text-white font-medium">Анна Краснова</p><p class="text-gray-400 text-xs">Минск</p></div>
+            <span class="ml-auto text-cyan-400 text-sm">★★★★★</span>
+          </div>
+          <p class="text-gray-300 text-sm leading-6 flex-1">Очень довольна результатом! Дизайнеры помогли подобрать идеальный вариант, монтаж прошёл чисто и быстро.</p>
+          <p class="text-gray-500 text-xs mt-3">5 февраля 2024</p>
+        </div>
+      </div>
+      <div class="bg-gray-800 rounded-2xl overflow-hidden flex flex-col">
+        <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=400&h=250&fit=crop" class="w-full h-48 object-cover" alt="Отзыв Сергей"/>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-white font-semibold text-sm shrink-0">СМ</div>
+            <div><p class="text-white font-medium">Сергей Морозов</p><p class="text-gray-400 text-xs">Ташкент</p></div>
+            <span class="ml-auto text-cyan-400 text-sm">★★★★☆</span>
+          </div>
+          <p class="text-gray-300 text-sm leading-6 flex-1">Заказывал кухню в рассрочку. Всё оформили за один визит, мебель привезли вовремя. Рекомендую!</p>
+          <p class="text-gray-500 text-xs mt-3">19 января 2024</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM SECTION -->
+<section id="form-section" class="max-w-[1400px] mx-auto px-4 sm:px-6 py-8 sm:py-14">
+  <div class="relative overflow-hidden rounded-xl">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=1400" class="w-full h-[550px] sm:h-[600px] object-cover" alt="Фоновая форма"/>
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute inset-0 p-6 sm:p-10 flex items-center justify-center">
+      <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-6 sm:p-10 w-full max-w-xl shadow-2xl">
+        <h2 class="text-2xl sm:text-3xl font-light text-center text-gray-900 mb-2" style="font-family:'Playfair Display',serif">Хотите идеальную мебель?</h2>
+        <p class="text-gray-500 text-sm text-center mb-6">Оставьте заявку, и наш дизайнер свяжется с вами для консультации</p>
+        
+        <form onsubmit="event.preventDefault(); alert('Заявка успешно отправлена!');" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-gray-400 mb-1">Ваше имя</label>
+            <input type="text" required placeholder="Александр" class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm outline-none focus:border-cyan-500 transition bg-white"/>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-400 mb-1">Номер телефона</label>
+            <input type="tel" required placeholder="+7 (999) 000-00-00" class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm outline-none focus:border-cyan-500 transition bg-white"/>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-400 mb-1">Что вас интересует?</label>
+            <select class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm outline-none focus:border-cyan-500 transition bg-white text-gray-600">
+              <option>Кухня на заказ</option>
+              <option>Шкаф-купе / Гардеробная</option>
+              <option>Мебель для ванной</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-semibold text-sm py-3.5 rounded-lg transition-colors cursor-pointer shadow-md">
+            ОТПРАВИТЬ ЗАЯВКУ
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-400 text-sm py-8 border-t border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <span class="font-serif text-white text-xl font-bold tracking-wide" style="font-family:'Playfair Display',serif">NEFF</span>
+    <p>&copy; 2026 Фабрика мебели «NEFF». Все права защищены.</p>
+  </div>
+</footer>
+
+<!-- ИНТЕРАКТИВ ФУНКЦИЯЛАР -->
+<script>
+  // 1. Loader (Саҳифа юкланиши)
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const loader = document.getElementById('loader');
+      loader.classList.add('hide');
+      document.body.classList.add('loaded');
+    }, 800);
+  });
+
+  // 2. Модал Ойна (Кириш)
+  function toggleModal(modalId, show) {
+    const modal = document.getElementById(modalId);
+    if (show) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    } else {
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+  }
+
+  // 3. Мобил Меню (Drawer) очилиши ва ёпилиши
+  function toggleDrawer(show) {
+    const drawer = document.getElementById('drawer');
+    const overlay = document.getElementById('drawerOverlay');
+    if (show) {
+      drawer.classList.remove('translate-x-full');
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+      overlay.classList.add('opacity-100', 'pointer-events-auto');
+    } else {
+      drawer.classList.add('translate-x-full');
+      overlay.classList.remove('opacity-100', 'pointer-events-auto');
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+    }
+  }
+
+  // 4. Карусель (Слайдер)
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  
+  function changeSlide(direction) {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + direction + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }
+  setInterval(() => changeSlide(1), 5000); // Ҳар 5 сонияда автоматик ўзгаради
+
+  // 5. Таблар (Каталог)
+  function switchTab(tabId, button) {
+    document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+    button.parentElement.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    
+    document.getElementById(`tab-${tabId}`).classList.add('active');
+    button.classList.add('active');
+  }
+
+  // 6. Аккордеон (Процесс)
+  function toggleAccordion(panelId, button) {
+    const panel = document.getElementById(panelId);
+    const icon = button.querySelector('.acc-icon');
+    const isHidden = panel.classList.contains('hidden');
+    
+    if (isHidden) {
+      panel.classList.remove('hidden');
+      icon.textContent = '−';
+    } else {
+      panel.classList.add('hidden');
+      icon.textContent = '+';
+    }
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+</body>
+</html>

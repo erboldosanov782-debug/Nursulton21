@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEFF Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- HEADER -->
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-8 flex items-center justify-between gap-4 h-[68px]">
+
+    <a href="../index.html" class="font-serif text-2xl font-bold text-gray-900 tracking-wide no-underline">
+      NEFF
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="./oshxona.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Кухни</a>
+      <a href="./shkaf.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Шкафы</a>
+      <a href="./yotoq.html"   class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Спальни</a>
+      <a href="./vanna.html"    class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Ванные</a>
+      <a href="./portifilio.html" class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Портфолио</a>
+      <a href="./aksiya.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Акции</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.remove('hidden'); document.getElementById('modalOverlay').classList.add('flex')"
+        class="bg-pink-400 hover:bg-pink-300 text-gray-900 font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
+      >
+        Заказать
+      </button>
+
+      <button
+        onclick="document.getElementById('drawer').classList.remove('translate-x-full')"
+        class="flex md:hidden p-1"
+        aria-label="Открыть меню"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- MODAL -->
+<div
+  id="modalOverlay"
+  class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50"
+  onclick="if(event.target===this){ this.classList.add('hidden'); this.classList.remove('flex') }"
+>
+  <div class="bg-white rounded-2xl shadow-2xl w-[calc(100vw-16px)] max-w-md overflow-hidden">
+
+    <div class="p-8 pb-5">
+      <h2 class="font-serif text-2xl font-bold text-center mb-6 text-gray-900">Войти</h2>
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Email</label>
+      <input
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Пароль</label>
+      <input
+        type="password"
+        autocomplete="current-password"
+        placeholder="••••••••"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <button class="w-full bg-gray-900 hover:bg-gray-700 text-white font-semibold text-sm py-3 rounded-lg cursor-pointer transition-colors">
+        Войти
+      </button>
+    </div>
+
+    <div class="bg-gray-50 px-6 py-3.5 flex justify-end border-t border-gray-100">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.add('hidden'); document.getElementById('modalOverlay').classList.remove('flex')"
+        class="bg-red-600 hover:bg-red-700 text-white font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors"
+      >
+        Закрыть
+      </button>
+    </div>
+
+  </div>
+</div>
+
+  <!-- DRAWER -->
+  <div id="drawer" class="fixed top-0 right-0 z-50 h-screen w-80 bg-white p-6 overflow-y-auto border-l border-gray-200 translate-x-full transition-transform duration-300">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-2xl font-bold">Меню</h2>
+      <button onclick="document.getElementById('drawer').classList.add('translate-x-full')" class="text-gray-400 hover:text-black text-3xl leading-none">×</button>
+    </div>
+    <ul class="flex flex-col gap-6 text-[22px]">
+      <li><a href="./oshxona.html" class="hover:text-gray-500 transition-colors">Кухни</a></li>
+      <li><a href="./shkaf.html" class="hover:text-gray-500 transition-colors">Шкафы</a></li>
+      <li><a href="./yotoq.html" class="hover:text-gray-500 transition-colors">Спальни</a></li>
+      <li><a href="./vanna.html" class="hover:text-gray-500 transition-colors">Ванные</a></li>
+      <li><a href="./portifilio.html" class="hover:text-gray-500 transition-colors">Портфолио</a></li>
+      <li><a href="./aksiya.html" class="hover:text-gray-500 transition-colors">Акции</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="bg-white py-20 px-4 border-b border-gray-100">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-xs font-medium text-teal-600 tracking-widest uppercase mb-4">Мебель на заказ</p>
+      <h1 class="text-5xl font-bold leading-tight mb-6">Создаём кухни<br class="hidden md:block"/> вашей мечты</h1>
+      <p class="text-gray-500 text-lg max-w-xl mx-auto mb-10">Индивидуальный подход, бесплатный замер и гарантия качества на каждый проект.</p>
+      <div class="flex justify-center gap-4 flex-wrap">
+        <button
+          onclick="document.getElementById('modalOverlay').classList.remove('hidden');document.getElementById('modalOverlay').classList.add('flex')"
+          class="bg-teal-500 hover:bg-teal-600 text-white font-semibold px-8 py-3.5 rounded-xl transition-colors"
+        >Оставить заявку</button>
+        <button class="border border-gray-300 hover:bg-gray-100 font-semibold px-8 py-3.5 rounded-xl transition-colors">Наши работы</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАТАЛОГ С ТАБАМИ -->
+  <section class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-2">Каталог мебели</h2>
+      <p class="text-gray-500 text-center mb-8">Выберите интересующую вас категорию</p>
+
+      <!-- TABS -->
+      <div class="flex gap-2 justify-center flex-wrap mb-10">
+        <button onclick="switchTab('kuhni')" id="btn-kuhni"
+          class="tab-btn active-tab px-5 py-2 rounded-lg text-sm font-medium transition-colors">Кухни</button>
+        <button onclick="switchTab('shkafi')" id="btn-shkafi"
+          class="tab-btn px-5 py-2 rounded-lg text-sm font-medium transition-colors bg-white border border-gray-200 text-gray-500 hover:bg-gray-50">Шкафы</button>
+        <button onclick="switchTab('spalni')" id="btn-spalni"
+          class="tab-btn px-5 py-2 rounded-lg text-sm font-medium transition-colors bg-white border border-gray-200 text-gray-500 hover:bg-gray-50">Спальни</button>
+        <button onclick="switchTab('vannie')" id="btn-vannie"
+          class="tab-btn px-5 py-2 rounded-lg text-sm font-medium transition-colors bg-white border border-gray-200 text-gray-500 hover:bg-gray-50">Ванные</button>
+      </div>
+
+      <!-- КУХНИ -->
+      <div id="tab-kuhni" class="tab-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=600" alt="Модерн"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-white/90 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full">Хит продаж</span>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Кухня «Модерн»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Матовые фасады, встроенная подсветка</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Кухня «Модерн»</p>
+            <p class="text-sm text-gray-500 mt-1">Матовые фасады, встроенная подсветка</p>
+            <p class="text-teal-600 font-semibold mt-2">от 85 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=600" alt="Скандинавия"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Кухня «Скандинавия»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Светлые тона, натуральное дерево</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Кухня «Скандинавия»</p>
+            <p class="text-sm text-gray-500 mt-1">Светлые тона, натуральное дерево</p>
+            <p class="text-teal-600 font-semibold mt-2">от 95 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?q=80&w=600" alt="Классика"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-white/90 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full">Новинка</span>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Кухня «Классика»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Патина, резные фасады, камень</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Кухня «Классика»</p>
+            <p class="text-sm text-gray-500 mt-1">Патина, резные фасады, натуральный камень</p>
+            <p class="text-teal-600 font-semibold mt-2">от 140 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=600" alt="Лофт"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Кухня «Лофт»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Металл, бетон, открытые полки</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Кухня «Лофт»</p>
+            <p class="text-sm text-gray-500 mt-1">Металл, бетон, открытые полки</p>
+            <p class="text-teal-600 font-semibold mt-2">от 110 000 ₽</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ШКАФЫ -->
+      <div id="tab-shkafi" class="tab-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=600" alt="Шкаф-купе"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-white/90 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full">Хит продаж</span>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Шкаф-купе «Премиум»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Зеркальные дверцы, soft-close</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Шкаф-купе «Премиум»</p>
+            <p class="text-sm text-gray-500 mt-1">Зеркальные дверцы, мягкое закрытие</p>
+            <p class="text-teal-600 font-semibold mt-2">от 55 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=600" alt="Гардеробная"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Гардеробная</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Открытая система хранения</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Гардеробная</p>
+            <p class="text-sm text-gray-500 mt-1">Открытая система хранения</p>
+            <p class="text-teal-600 font-semibold mt-2">от 70 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=600" alt="Библиотека"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Шкаф-библиотека</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Полки, витрины, освещение</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Шкаф-библиотека</p>
+            <p class="text-sm text-gray-500 mt-1">Полки, витрины, интегрированное освещение</p>
+            <p class="text-teal-600 font-semibold mt-2">от 45 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=600" alt="Встроенный"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-white/90 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full">Новинка</span>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Встроенный шкаф</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Под ключ в нишу любой формы</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Встроенный шкаф</p>
+            <p class="text-sm text-gray-500 mt-1">Под ключ в нишу любой формы</p>
+            <p class="text-teal-600 font-semibold mt-2">от 38 000 ₽</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- СПАЛЬНИ -->
+      <div id="tab-spalni" class="tab-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=600" alt="Минимал"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-white/90 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full">Хит продаж</span>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Спальня «Минимал»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Чистые линии, нейтральные тона</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Спальня «Минимал»</p>
+            <p class="text-sm text-gray-500 mt-1">Чистые линии, нейтральные тона</p>
+            <p class="text-teal-600 font-semibold mt-2">от 120 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?q=80&w=600" alt="Классика"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Спальня «Классика»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Мягкое изголовье, патина</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Спальня «Классика»</p>
+            <p class="text-sm text-gray-500 mt-1">Мягкое изголовье, патинированные ручки</p>
+            <p class="text-teal-600 font-semibold mt-2">от 160 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=600" alt="Люкс"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-white/90 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full">Новинка</span>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Спальня «Люкс»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Итальянские ткани, подсветка</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Спальня «Люкс»</p>
+            <p class="text-sm text-gray-500 mt-1">Итальянские ткани, подсветка периметра</p>
+            <p class="text-teal-600 font-semibold mt-2">от 220 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=600" alt="Детская"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Детская спальня</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Безопасные материалы, трансформер</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Детская спальня</p>
+            <p class="text-sm text-gray-500 mt-1">Безопасные материалы, кровать-трансформер</p>
+            <p class="text-teal-600 font-semibold mt-2">от 75 000 ₽</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ВАННЫЕ -->
+      <div id="tab-vannie" class="tab-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=600" alt="Модерн"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-white/90 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full">Хит продаж</span>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Ванная «Модерн»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подвесная тумба, зеркало с подсветкой</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Ванная «Модерн»</p>
+            <p class="text-sm text-gray-500 mt-1">Подвесная тумба, зеркало с подсветкой</p>
+            <p class="text-teal-600 font-semibold mt-2">от 40 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1564540586988-aa4e53c3d799?q=80&w=600" alt="Классика"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Ванная «Классика»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Массив дерева, бронзовая фурнитура</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Ванная «Классика»</p>
+            <p class="text-sm text-gray-500 mt-1">Массив дерева, бронзовая фурнитура</p>
+            <p class="text-teal-600 font-semibold mt-2">от 65 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="data:image/jpeg;base64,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   " alt="Минимал"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-white/90 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full">Новинка</span>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Ванная «Минимал»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Белый глянец, скрытые петли</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Ванная «Минимал»</p>
+            <p class="text-sm text-gray-500 mt-1">Белый глянец, скрытые петли</p>
+            <p class="text-teal-600 font-semibold mt-2">от 35 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+          <div class="relative overflow-hidden h-52">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=600" alt="Люкс"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+              <p class="text-white font-semibold">Ванная «Люкс»</p>
+              <p class="text-white/70 text-xs mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Мрамор, двойная раковина, пенал</p>
+              <span class="text-teal-400 text-xs font-semibold mt-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">Подробнее →</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Ванная «Люкс»</p>
+            <p class="text-sm text-gray-500 mt-1">Мраморная столешница, двойная раковина</p>
+            <p class="text-teal-600 font-semibold mt-2">от 90 000 ₽</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <section class="bg-white py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-2">Почему выбирают нас</h2>
+      <p class="text-gray-500 text-center mb-12">Более 500 довольных клиентов по всей России</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="group bg-gray-50 hover:bg-teal-500 p-7 rounded-2xl transition-colors duration-300 cursor-default">
+          <div class="text-3xl mb-4">🎨</div>
+          <h3 class="text-lg font-semibold group-hover:text-white transition-colors duration-300">Дизайн-проект бесплатно</h3>
+          <p class="text-gray-500 group-hover:text-white/80 text-sm mt-2 transition-colors duration-300">Разработаем проект под ваш интерьер и бюджет.</p>
+        </div>
+        <div class="group bg-gray-50 hover:bg-teal-500 p-7 rounded-2xl transition-colors duration-300 cursor-default">
+          <div class="text-3xl mb-4">📐</div>
+          <h3 class="text-lg font-semibold group-hover:text-white transition-colors duration-300">Точный замер</h3>
+          <p class="text-gray-500 group-hover:text-white/80 text-sm mt-2 transition-colors duration-300">Специалист выедет в удобное для вас время.</p>
+        </div>
+        <div class="group bg-gray-50 hover:bg-teal-500 p-7 rounded-2xl transition-colors duration-300 cursor-default">
+          <div class="text-3xl mb-4">🚚</div>
+          <h3 class="text-lg font-semibold group-hover:text-white transition-colors duration-300">Доставка и сборка</h3>
+          <p class="text-gray-500 group-hover:text-white/80 text-sm mt-2 transition-colors duration-300">Привезём и установим в кратчайшие сроки.</p>
+        </div>
+        <div class="group bg-gray-50 hover:bg-teal-500 p-7 rounded-2xl transition-colors duration-300 cursor-default">
+          <div class="text-3xl mb-4">🛡️</div>
+          <h3 class="text-lg font-semibold group-hover:text-white transition-colors duration-300">Гарантия 5 лет</h3>
+          <p class="text-gray-500 group-hover:text-white/80 text-sm mt-2 transition-colors duration-300">Отвечаем за качество каждого изделия.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-teal-500 py-20 px-4">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold text-white mb-4">Готовы начать проект?</h2>
+      <p class="text-white/80 text-lg mb-8">Оставьте заявку и мы свяжемся с вами в течение 15 минут</p>
+      <button
+        onclick="document.getElementById('modalOverlay').classList.remove('hidden');document.getElementById('modalOverlay').classList.add('flex')"
+        class="bg-white hover:bg-gray-100 text-teal-600 font-bold px-10 py-4 rounded-xl transition-colors text-lg"
+      >Получить консультацию</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t py-10">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-6 text-gray-500 text-sm">
+      <div>
+        <div class="font-serif text-xl font-bold text-gray-900 mb-2">NEFF</div>
+        <p>Мебель на заказ с 2015 года</p>
+      </div>
+      <div class="flex gap-10">
+        <div>
+          <p class="font-semibold text-gray-900 mb-3">Каталог</p>
+          <ul class="flex flex-col gap-2">
+            <li><a href="#" class="hover:text-black transition-colors">Кухни</a></li>
+            <li><a href="#" class="hover:text-black transition-colors">Шкафы</a></li>
+            <li><a href="#" class="hover:text-black transition-colors">Спальни</a></li>
+            <li><a href="#" class="hover:text-black transition-colors">Ванные</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-gray-900 mb-3">Компания</p>
+          <ul class="flex flex-col gap-2">
+            <li><a href="#" class="hover:text-black transition-colors">О нас</a></li>
+            <li><a href="#" class="hover:text-black transition-colors">Портфолио</a></li>
+            <li><a href="#" class="hover:text-black transition-colors">Акции</a></li>
+            <li><a href="#" class="hover:text-black transition-colors">Контакты</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-gray-100 text-gray-400 text-sm flex justify-between flex-wrap gap-3">
+      <span>© 2026 NEFF Studio. Все права защищены.</span>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-black transition-colors">О компании</a>
+        <a href="#" class="hover:text-black transition-colors">Контакты</a>
+        <a href="#" class="hover:text-black transition-colors">Политика</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(id) {
+      var tabs = ['kuhni', 'shkafi', 'spalni', 'vannie'];
+      tabs.forEach(function(t) {
+        var panel = document.getElementById('tab-' + t);
+        var btn = document.getElementById('btn-' + t);
+        if (t === id) {
+          panel.classList.remove('hidden');
+          btn.classList.add('bg-teal-500', 'text-white', 'border-teal-500');
+          btn.classList.remove('bg-white', 'border-gray-200', 'text-gray-500', 'hover:bg-gray-50');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('bg-teal-500', 'text-white', 'border-teal-500');
+          btn.classList.add('bg-white', 'border-gray-200', 'text-gray-500', 'hover:bg-gray-50');
+        }
+      });
+    }
+    document.getElementById('btn-kuhni').classList.add('bg-teal-500','text-white','border-teal-500','border');
+  </script>
+
+</body>
+</html>

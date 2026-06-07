@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Гарантия — NEFF</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fff;}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 16px;
+}
+.logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+nav ul {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  font-size: 15px;
+}
+nav ul a { text-decoration: none; color: rgba(26,26,26,0.55); transition: color 0.2s; }
+nav ul a:hover { color: #1a1a1a; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.order-btn {
+  background: #f472b6;
+  color: #1a1a1a;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.order-btn:hover { background: #f9a8d4; }
+.burger-btn {
+  display: none;
+  background: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 7px 9px;
+  cursor: pointer;
+}
+@media(max-width:900px){ nav ul li.h900{display:none;} }
+@media(max-width:700px){ nav ul li.h700{display:none;} }
+@media(max-width:500px){ nav ul li.h500{display:none;} }
+@media(max-width:768px){ .burger-btn{display:flex;} nav{display:none;} }
+
+/* ===== MODAL ===== */
+dialog {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  padding: 0;
+  width: calc(100vw - 32px);
+  max-width: 400px;
+  background: #fff;
+}
+dialog::backdrop { background: rgba(0,0,0,0.5); backdrop-filter: blur(3px); }
+.modal-body { padding: 32px 28px 24px; }
+.modal-body h2 { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 24px; }
+.modal-body label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #888; margin-bottom: 5px; }
+.modal-body input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #1a1a1a;
+  font-family: inherit;
+  outline: none;
+  margin-bottom: 14px;
+  transition: border-color 0.2s;
+}
+.modal-body input:focus { border-color: #6366f1; }
+.modal-body .login-btn {
+  width: 100%;
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.modal-body .login-btn:hover { background: #4f46e5; }
+.modal-footer {
+  background: #f9fafb;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: flex-end;
+  border-radius: 0 0 12px 12px;
+}
+.modal-footer .close-btn {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.modal-footer .close-btn:hover { background: #b91c1c; }
+
+/* ===== DRAWER ===== */
+.drawer {
+  position: fixed; top:0; right:0;
+  width: 280px; height: 100vh;
+  background: #fff;
+  border-left: 1px solid #f0f0f0;
+  z-index: 100;
+  padding: 28px 24px;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.08);
+}
+.drawer.open { transform: translateX(0); }
+.drawer-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.35); z-index:99;
+}
+.drawer-overlay.open { display:block; }
+.drawer-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; }
+.drawer-header h2 { font-size:20px; font-weight:700; }
+.drawer-close { background:none; border:none; font-size:26px; cursor:pointer; color:#888; }
+.drawer ul { list-style:none; display:flex; flex-direction:column; gap:20px; }
+.drawer ul a { text-decoration:none; color:#1a1a1a; font-size:18px; transition:color 0.15s; }
+.drawer ul a:hover { color:#f472b6; }
+
+/* ===== PAGE CONTENT ===== */
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 480px;
+  background: #1a1a1a;
+}
+.hero-left {
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+.hero-tag {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.hero-title {
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.hero-desc {
+  font-size: 15px;
+  color: #aaa;
+  line-height: 1.7;
+  max-width: 340px;
+  font-weight: 300;
+}
+.hero-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 13px 28px;
+  background: #fff;
+  color: #1a1a1a;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  border-radius: 3px;
+  width: fit-content;
+  transition: background 0.2s, color 0.2s;
+}
+.hero-btn:hover { background: #e0e0e0; }
+.hero-right { position: relative; overflow: hidden; }
+.hero-right svg { width:100%; height:100%; display:block; }
+
+/* STATS */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #eee;
+}
+.stat-item {
+  padding: 32px 36px;
+  border-right: 1px solid #eee;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num { font-size: 36px; font-weight: 700; color: #1a1a1a; line-height: 1; margin-bottom: 6px; }
+.stat-label { font-size: 13px; color: #888; font-weight: 300; line-height: 1.4; }
+
+/* GUARANTEE CARDS */
+.section { padding: 64px 50px; }
+.section-title {
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+.section-sub {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 40px;
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 600px;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: #f0f0f0;
+  border: 1px solid #f0f0f0;
+}
+.g-card {
+  background: #fff;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.g-icon {
+  width: 44px; height: 44px;
+  background: #f7f7f7;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.g-icon svg { width:22px; height:22px; stroke:#1a1a1a; fill:none; stroke-width:1.5; }
+.g-card-title { font-size: 15px; font-weight: 600; color: #1a1a1a; line-height: 1.3; }
+.g-card-text { font-size: 13px; color: #777; line-height: 1.65; font-weight: 300; }
+.g-card-tag {
+  margin-top: auto;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* SERVICE SECTION */
+.service-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid #eee;
+}
+.service-img { background: #f7f5f2; min-height: 400px; overflow: hidden; }
+.service-img svg { width:100%; height:100%; display:block; }
+.service-content {
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.service-title {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.service-text { font-size: 14px; color: #555; line-height: 1.75; font-weight: 300; }
+.service-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.service-list li {
+  font-size: 13px; color: #444;
+  display: flex; align-items: flex-start; gap: 10px;
+  line-height: 1.5;
+}
+.service-list li::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: #1a1a1a;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.dark-btn {
+  display: inline-block;
+  padding: 13px 28px;
+  background: #1a1a1a;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  border-radius: 3px;
+  width: fit-content;
+  margin-top: 8px;
+  transition: background 0.15s;
+}
+.dark-btn:hover { background: #333; }
+
+/* FOOTER */
+footer {
+  background: #1a1a1a;
+  padding: 32px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-logo { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 0.05em; }
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a { font-size: 12px; color: #666; text-decoration: none; letter-spacing: 0.05em; transition: color 0.15s; }
+.footer-links a:hover { color: #fff; }
+.footer-copy { font-size: 12px; color: #555; }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero,.service-section { grid-template-columns:1fr; }
+  .hero-right { min-height:280px; }
+  .service-img { min-height:260px; }
+  .cards-grid { grid-template-columns:1fr 1fr; }
+  .stats-bar { grid-template-columns:1fr 1fr; }
+  .stats-bar .stat-item:nth-child(3) { border-top:1px solid #eee; grid-column:span 2; }
+}
+@media(max-width:600px){
+  .hero-left,.section,.service-content { padding:40px 20px; }
+  .stats-bar { grid-template-columns:1fr; }
+  .stats-bar .stat-item { border-right:none; border-bottom:1px solid #eee; }
+  .stats-bar .stat-item:nth-child(3) { grid-column:span 1; border-top:none; }
+  .cards-grid { grid-template-columns:1fr; }
+  footer { padding:24px 20px; flex-direction:column; align-items:flex-start; }
+  .footer-links { flex-wrap:wrap; gap:14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-8 flex items-center justify-between gap-4 h-[68px]">
+
+    <a href="../index.html" class="font-serif text-2xl font-bold text-gray-900 tracking-wide no-underline">
+      NEFF
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="./oshxona.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Кухни</a>
+      <a href="./shkaf.html"       class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Шкафы</a>
+      <a href="./yotoq.html"       class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Спальни</a>
+      <a href="./vanna.html"       class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Ванные</a>
+      <a href="./portifilio.html"  class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Портфолио</a>
+      <a href="./aksiya.html"      class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Акции</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.remove('hidden'); document.getElementById('modalOverlay').classList.add('flex')"
+        class="bg-pink-400 hover:bg-pink-300 text-gray-900 font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
+      >
+        Заказать
+      </button>
+
+      <button
+        onclick="openDrawer()"
+        class="flex md:hidden p-1 burger-btn"
+        aria-label="Открыть меню"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- MODAL -->
+<div
+  id="modalOverlay"
+  class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50"
+  onclick="if(event.target===this){ this.classList.add('hidden'); this.classList.remove('flex') }"
+>
+  <div class="bg-white rounded-2xl shadow-2xl w-[calc(100vw-16px)] max-w-md overflow-hidden">
+
+    <div class="p-8 pb-5">
+      <h2 class="font-serif text-2xl font-bold text-center mb-6 text-gray-900">Войти</h2>
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Email</label>
+      <input
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Пароль</label>
+      <input
+        type="password"
+        autocomplete="current-password"
+        placeholder="••••••••"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <button class="w-full bg-gray-900 hover:bg-gray-700 text-white font-semibold text-sm py-3 rounded-lg cursor-pointer transition-colors">
+        Войти
+      </button>
+    </div>
+
+    <div class="bg-gray-50 px-6 py-3.5 flex justify-end border-t border-gray-100">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.add('hidden'); document.getElementById('modalOverlay').classList.remove('flex')"
+        class="bg-red-600 hover:bg-red-700 text-white font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors"
+      >
+        Закрыть
+      </button>
+    </div>
+
+  </div>
+</div>
+  
+<!-- ===== DRAWER ===== -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <h2>Меню</h2>
+    <button class="drawer-close" onclick="closeDrawer()">×</button>
+  </div>
+  <ul>
+    <li><a href="./oshxona.html"     onclick="closeDrawer()">Кухни</a></li>
+    <li><a href="./shkaf.html"       onclick="closeDrawer()">Шкафы</a></li>
+    <li><a href="./yotoq.html"       onclick="closeDrawer()">Спальни</a></li>
+    <li><a href="./vanna.html"       onclick="closeDrawer()">Ванные</a></li>
+    <li><a href="./portifilio.html"  onclick="closeDrawer()">Портфолио</a></li>
+    <li><a href="./aksiya.html"      onclick="closeDrawer()">Акции</a></li>
+
+  </ul>
+</div>
+  
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">NEFF — Немецкое качество</span>
+    <h1 class="hero-title">Гарантия на<br>кухни NEFF<br>в Ташкенте</h1>
+    <p class="hero-desc">Ни один производитель в Узбекистане не предоставляет подобных условий. Мы абсолютно уверены в своей продукции и даем полную 10-летнюю гарантию.</p>
+    <button class="hero-btn">Подробнее</button>
+  </div>
+  <div class="hero-right">
+    <svg viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="600" height="480" fill="#1e1e1e"/>
+      <rect x="60" y="300" width="480" height="12" rx="2" fill="#3a3020" opacity="0.9"/>
+      <rect x="80" y="312" width="440" height="140" rx="0" fill="#2e2618" opacity="0.6"/>
+      <rect x="180" y="200" width="280" height="200" rx="3" fill="#f5f2ed" opacity="0.95"/>
+      <rect x="200" y="225" width="200" height="2" rx="1" fill="#ccc" opacity="0.6"/>
+      <rect x="200" y="238" width="180" height="2" rx="1" fill="#ccc" opacity="0.4"/>
+      <rect x="200" y="251" width="190" height="2" rx="1" fill="#ccc" opacity="0.4"/>
+      <rect x="200" y="264" width="160" height="2" rx="1" fill="#ccc" opacity="0.4"/>
+      <rect x="200" y="277" width="175" height="2" rx="1" fill="#ccc" opacity="0.4"/>
+      <rect x="200" y="290" width="140" height="2" rx="1" fill="#ccc" opacity="0.4"/>
+      <rect x="200" y="340" width="80" height="3" rx="1" fill="#888" opacity="0.5"/>
+      <ellipse cx="370" cy="340" rx="40" ry="18" fill="#d4a882" opacity="0.9"/>
+      <rect x="370" y="290" width="6" height="60" rx="3" fill="#3a3020" opacity="0.8" transform="rotate(-20,373,320)"/>
+      <rect x="380" y="210" width="60" height="60" rx="4" fill="none" stroke="#c0392b" stroke-width="3" opacity="0.7"/>
+      <text x="410" y="248" text-anchor="middle" font-size="11" fill="#c0392b" opacity="0.7" font-family="Inter,sans-serif" font-weight="700">10 ЛЕТ</text>
+      <radialGradient id="lg" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <rect width="600" height="480" fill="url(#lg)"/>
+    </svg>
+  </div>
+</section>
+  
+<!-- ===== STATS ===== -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">10</div>
+    <div class="stat-label">Лет гарантии<br>на всю продукцию</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Техническая поддержка<br>всегда на связи</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Довольных клиентов<br>в Ташкенте</div>
+  </div>
+</div>
+  
+<!-- ===== GUARANTEE CARDS ===== -->
+<section class="section">
+  <h2 class="section-title">Условия гарантии</h2>
+  <p class="section-sub">Для кухонь NEFF мы предоставляем расширенную гарантию, превосходящую любые стандартные законные требования.</p>
+  <div class="cards-grid">
+
+    <div class="g-card">
+      <div class="g-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="g-card-title">Конструктивная гарантия</div>
+      <div class="g-card-text">Корпус, фасады и механизмы находятся под гарантией в течение 10 лет. Любые производственные дефекты устраняются бесплатно.</div>
+      <span class="g-card-tag">10 лет</span>
+    </div>
+
+    <div class="g-card">
+      <div class="g-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+      </div>
+      <div class="g-card-title">Быстрое реагирование</div>
+      <div class="g-card-text">Специалист прибудет для устранения возникшей проблемы в течение 48 часов с момента регистрации вашего обращения.</div>
+      <span class="g-card-tag">48 часов</span>
+    </div>
+
+    <div class="g-card">
+      <div class="g-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div class="g-card-title">Официальный документ</div>
+      <div class="g-card-text">Гарантийный талон оформляется официально, а все обязательства и условия четко прописываются в договоре.</div>
+      <span class="g-card-tag">Договор</span>
+    </div>
+
+    <div class="g-card">
+      <div class="g-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="g-card-title">Запасные части</div>
+      <div class="g-card-text">Все оригинальные комплектующие хранятся на складе NEFF. Замена деталей по гарантии производится бесплатно.</div>
+      <span class="g-card-tag">Оригинал</span>
+    </div>
+
+    <div class="g-card">
+      <div class="g-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8A16 16 0 0 0 16 16.09l.95-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div class="g-card-title">Бесплатная консультация</div>
+      <div class="g-card-text">На протяжении всего гарантийного срока телефонные и онлайн-консультации специалистов полностью бесплатны.</div>
+      <span class="g-card-tag">Бесплатно</span>
+    </div>
+
+    <div class="g-card">
+      <div class="g-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="g-card-title">Выезд на дом</div>
+      <div class="g-card-text">При наступлении гарантийного случая наш мастер приедет прямо к вам домой. Вам не придется никуда ехать самостоятельно.</div>
+      <span class="g-card-tag">На ваш адрес</span>
+    </div>
+
+  </div>
+</section>
+  
+<!-- ===== SERVICE SECTION ===== -->
+<div class="service-section">
+  <div class="service-img">
+    <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="600" height="400" fill="#f0ede8"/>
+      <rect x="0" y="0" width="600" height="180" fill="#e8e0d8" opacity="0.8"/>
+      <rect x="0" y="178" width="600" height="10" fill="#c8beb4" opacity="0.7"/>
+      <rect x="0" y="188" width="600" height="212" fill="#d8d0c8" opacity="0.8"/>
+      <rect x="20" y="20" width="130" height="150" rx="2" fill="#c8beb4" opacity="0.5"/>
+      <rect x="155" y="20" width="130" height="150" rx="2" fill="#c8beb4" opacity="0.5"/>
+      <rect x="290" y="20" width="130" height="150" rx="2" fill="#c8beb4" opacity="0.5"/>
+      <rect x="425" y="20" width="155" height="150" rx="2" fill="#c8beb4" opacity="0.5"/>
+      <line x1="150" y1="20" x2="150" y2="170" stroke="#b0a898" stroke-width="1" opacity="0.6"/>
+      <line x1="285" y1="20" x2="285" y2="170" stroke="#b0a898" stroke-width="1" opacity="0.6"/>
+      <line x1="420" y1="20" x2="420" y2="170" stroke="#b0a898" stroke-width="1" opacity="0.6"/>
+      <rect x="20" y="198" width="170" height="185" rx="2" fill="#c8beb4" opacity="0.45"/>
+      <rect x="195" y="198" width="170" height="185" rx="2" fill="#c8beb4" opacity="0.45"/>
+      <rect x="370" y="198" width="210" height="185" rx="2" fill="#c8beb4" opacity="0.45"/>
+      <line x1="190" y1="188" x2="190" y2="383" stroke="#b0a898" stroke-width="1" opacity="0.6"/>
+      <line x1="365" y1="188" x2="365" y2="383" stroke="#b0a898" stroke-width="1" opacity="0.6"/>
+      <rect x="96" y="88" width="3" height="30" rx="1" fill="#888" opacity="0.5"/>
+      <rect x="231" y="88" width="3" height="30" rx="1" fill="#888" opacity="0.5"/>
+      <rect x="366" y="88" width="3" height="30" rx="1" fill="#888" opacity="0.5"/>
+      <rect x="96" y="278" width="3" height="30" rx="1" fill="#888" opacity="0.5"/>
+      <rect x="261" y="278" width="3" height="30" rx="1" fill="#888" opacity="0.5"/>
+      <rect x="436" y="278" width="3" height="30" rx="1" fill="#888" opacity="0.5"/>
+      <ellipse cx="300" cy="310" rx="55" ry="75" fill="#a09080" opacity="0.5"/>
+      <circle cx="300" cy="210" r="30" fill="#c0a888" opacity="0.6"/>
+      <ellipse cx="300" cy="200" rx="28" ry="18" fill="#5a4530" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="service-content">
+    <h2 class="service-title">Постгарантийное обслуживание</h2>
+    <p class="service-text">Даже после окончания гарантийного срока мы продолжаем заботиться о вашей кухне. Наша сервисно-техническая служба всегда готова прийти на помощь.</p>
+    <ul class="service-list">
+      <li>Профилактический технический осмотр раз в год бесплатно</li>
+      <li>Доставка и установка запасных частей</li>
+      <li>Ремонт фасадов и механизмов</li>
+      <li>Обновление покрытий и повторная покраска</li>
+      <li>Установка и настройка новой бытовой техники</li>
+    </ul>
+    <button class="dark-btn">Связаться с нами</button>
+  </div>
+</div>
+  
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">NEFF</div>
+  <ul class="footer-links">
+    <li><a href="#">Каталог</a></li>
+    <li><a href="#">Гарантия</a></li>
+    <li><a href="#">Услуги</a></li>
+    <li><a href="#">Контакты</a></li>
+  </ul>
+  <div class="footer-copy">© 2024 NEFF Ташкент</div>
+</footer>
+
+<script>
+function openDrawer(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+}
+</script>
+
+</body>
+</html>

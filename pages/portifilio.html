@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — NEFF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --bg: #f5f3ef;
+      --surface: #ffffff;
+      --text: #1a1714;
+      --muted: #888480;
+      --border: #e2ded8;
+      --accent: #c8a96e;
+      --accent-dark: #9a7a44;
+      --pink: #f472b6;
+      --pink-hover: #f9a8d4;
+      --radius: 10px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+ 
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); min-height: 100vh; }
+ 
+    /* ===== HEADER ===== */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .hdr-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 32px;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 22px; font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    nav { display: flex; gap: 28px; }
+    nav a {
+      font-size: 14px; font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    nav a:hover, nav a.active { color: var(--text); }
+    .hdr-right { display: flex; align-items: center; gap: 10px; }
+    .btn-order {
+      background: var(--pink); color: #1a1714;
+      border: none; border-radius: 7px;
+      padding: 8px 20px; font-size: 13px; font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer; transition: background 0.15s; white-space: nowrap;
+    }
+    .btn-order:hover { background: var(--pink-hover); }
+    .burger {
+      display: none; flex-direction: column; gap: 4px;
+      background: none; border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px; cursor: pointer;
+    }
+    .burger span { width: 18px; height: 2px; background: var(--text); display: block; }
+    @media(max-width: 900px) { nav { display: none; } }
+    @media(max-width: 768px) { .burger { display: flex; } }
+ 
+    /* ===== MODAL ===== */
+    dialog {
+      border: none; border-radius: 14px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.15);
+      padding: 0; width: calc(100vw - 16px); max-width: 420px;
+      font-family: var(--font-body);
+    }
+    dialog::backdrop { background: rgba(0,0,0,0.45); }
+    .modal-inner { padding: 32px 28px 20px; }
+    .modal-inner h2 {
+      font-family: var(--font-display);
+      font-size: 24px; font-weight: 700;
+      text-align: center; margin-bottom: 24px;
+    }
+    .modal-inner label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 5px; color: var(--muted); }
+    .modal-inner input {
+      width: 100%; border: 1px solid var(--border); border-radius: 7px;
+      padding: 10px 14px; font-size: 14px; color: var(--text);
+      font-family: var(--font-body);
+      outline: none; margin-bottom: 16px; background: var(--surface);
+    }
+    .modal-inner input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,169,110,0.15); }
+    .modal-inner .btn-login {
+      width: 100%; background: var(--text); color: #fff;
+      border: none; border-radius: 7px;
+      padding: 11px; font-size: 14px; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer; transition: background 0.15s;
+    }
+    .modal-inner .btn-login:hover { background: #333; }
+    .modal-footer {
+      background: #f9f8f6; padding: 14px 24px;
+      display: flex; justify-content: flex-end;
+      border-radius: 0 0 14px 14px; border-top: 1px solid var(--border);
+    }
+    .btn-close {
+      background: #dc2626; color: #fff; border: none;
+      border-radius: 7px; padding: 8px 18px;
+      font-size: 13px; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer; transition: background 0.15s;
+    }
+    .btn-close:hover { background: #b91c1c; }
+ 
+    /* ===== DRAWER ===== */
+    .drawer {
+      position: fixed; top: 0; right: 0;
+      width: 280px; height: 100vh;
+      background: var(--surface); z-index: 200;
+      padding: 28px 24px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+      overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.35); z-index: 199;
+    }
+    .drawer-overlay.open { display: block; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .drawer-head span { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+    .drawer-x { background: none; border: none; font-size: 28px; cursor: pointer; color: var(--muted); line-height: 1; }
+    .drawer nav { display: flex !important; flex-direction: column; gap: 0; }
+    .drawer nav a { font-size: 18px; padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text); }
+ 
+    /* ===== PAGE HEADER ===== */
+    .page-head {
+      max-width: 1280px; margin: 0 auto;
+      padding: 48px 32px 0;
+    }
+    .page-head h1 {
+      font-family: var(--font-display);
+      font-size: 48px; font-weight: 700; color: var(--text);
+      line-height: 1.1;
+    }
+    .page-head p { font-size: 15px; color: var(--muted); margin-top: 8px; }
+ 
+    /* ===== FILTERS ===== */
+    .filter-bar {
+      max-width: 1280px; margin: 24px auto 0;
+      padding: 0 32px;
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .fb {
+      font-size: 13px; padding: 7px 18px;
+      border-radius: 20px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted);
+      cursor: pointer; font-family: var(--font-body);
+      transition: all 0.15s; white-space: nowrap;
+    }
+    .fb:hover { border-color: var(--text); color: var(--text); }
+    .fb.active { background: var(--text); color: #fff; border-color: var(--text); }
+ 
+    /* ===== RESULTS INFO ===== */
+    .results-info {
+      max-width: 1280px; margin: 12px auto 0;
+      padding: 0 32px; font-size: 13px; color: var(--muted);
+    }
+ 
+    /* ===== CATALOG GRID ===== */
+    .catalog {
+      max-width: 1280px; margin: 16px auto 72px;
+      padding: 0 30px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media(max-width: 1100px) { .catalog { grid-template-columns: repeat(3, 1fr); } }
+    @media(max-width: 720px)  { .catalog { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 420px)  { .catalog { grid-template-columns: 1fr; } }
+ 
+    /* ===== CARD ===== */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transition: box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.1); transform: translateY(-3px); }
+ 
+    .img-box {
+      aspect-ratio: 1/1;
+      background: #f9f8f5;
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .img-box svg { width: 78%; height: 78%; transition: transform 0.4s ease; }
+    .card:hover .img-box svg { transform: scale(1.06); }
+ 
+    .badge {
+      position: absolute; top: 10px; left: 10px;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 0.06em; padding: 3px 9px;
+      border-radius: 4px; text-transform: uppercase;
+    }
+    .b-new  { background: var(--text); color: #fff; }
+    .b-sale { background: #c0392b; color: #fff; }
+    .b-top  { background: var(--accent-dark); color: #fff; }
+ 
+    .fav-btn {
+      position: absolute; top: 8px; right: 8px;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; opacity: 0;
+      transition: opacity 0.2s, background 0.15s;
+    }
+    .card:hover .fav-btn { opacity: 1; }
+    .fav-btn:hover { background: #fff0f5; }
+    .fav-btn svg { width: 13px; height: 13px; stroke: #e91e8c; fill: none; stroke-width: 1.8; }
+    @media(max-width: 720px) { .fav-btn { opacity: 1; } }
+ 
+    .card-info {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+      flex: 1; display: flex; flex-direction: column; gap: 3px;
+    }
+    .card-type { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .card-name { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.35; flex: 1; margin-top: 2px; }
+    .card-size { font-size: 11px; color: #bbb; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; flex-wrap: wrap; gap: 4px; }
+    .card-price { font-size: 14px; font-weight: 600; color: var(--text); }
+    .card-old { font-size: 11px; color: #bbb; text-decoration: line-through; margin-left: 5px; }
+    .stars { display: flex; align-items: center; gap: 1px; }
+    .stars svg { width: 10px; height: 10px; }
+    .stars span { font-size: 10px; color: var(--muted); margin-left: 3px; }
+ 
+    .add-btn {
+      width: 100%; margin-top: 10px; padding: 9px;
+      background: var(--text); color: #fff;
+      border: none; font-family: var(--font-body);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.04em; cursor: pointer;
+      border-radius: 7px; display: none;
+      transition: background 0.15s;
+    }
+    .card:hover .add-btn { display: block; }
+    .add-btn:hover { background: #333; }
+    @media(max-width: 720px) { .add-btn { display: block; } }
+ 
+    /* ===== EMPTY STATE ===== */
+    .empty {
+      grid-column: 1/-1; text-align: center;
+      padding: 60px 20px; color: var(--muted);
+    }
+    .empty p { font-size: 15px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+ 
+<!-- HEADER -->
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-8 flex items-center justify-between gap-4 h-[68px]">
+
+    <a href="../index.html" class="font-serif text-2xl font-bold text-gray-900 tracking-wide no-underline">
+      NEFF
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="./oshxona.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Кухни</a>
+      <a href="./shkaf.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Шкафы</a>
+      <a href="./yotoq.html"   class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Спальни</a>
+      <a href="./vanna.html"    class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Ванные</a>
+      <a href="./portifilio.html" class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Портфолио</a>
+      <a href="./aksiya.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Акции</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.remove('hidden'); document.getElementById('modalOverlay').classList.add('flex')"
+        class="bg-pink-400 hover:bg-pink-300 text-gray-900 font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
+      >
+        Заказать
+      </button>
+
+      <button
+        onclick="document.getElementById('drawer').classList.remove('translate-x-full')"
+        class="flex md:hidden p-1"
+        aria-label="Открыть меню"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- MODAL -->
+<div
+  id="modalOverlay"
+  class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50"
+  onclick="if(event.target===this){ this.classList.add('hidden'); this.classList.remove('flex') }"
+>
+  <div class="bg-white rounded-2xl shadow-2xl w-[calc(100vw-16px)] max-w-md overflow-hidden">
+
+    <div class="p-8 pb-5">
+      <h2 class="font-serif text-2xl font-bold text-center mb-6 text-gray-900">Войти</h2>
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Email</label>
+      <input
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Пароль</label>
+      <input
+        type="password"
+        autocomplete="current-password"
+        placeholder="••••••••"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <button class="w-full bg-gray-900 hover:bg-gray-700 text-white font-semibold text-sm py-3 rounded-lg cursor-pointer transition-colors">
+        Войти
+      </button>
+    </div>
+
+    <div class="bg-gray-50 px-6 py-3.5 flex justify-end border-t border-gray-100">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.add('hidden'); document.getElementById('modalOverlay').classList.remove('flex')"
+        class="bg-red-600 hover:bg-red-700 text-white font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors"
+      >
+        Закрыть
+      </button>
+    </div>
+
+  </div>
+</div>
+ 
+  <!-- DRAWER (MOBILE MENU) -->
+  <div class="hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-[2px]" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <div class="fixed top-0 right-0 w-[280px] h-screen bg-white border-l border-black/10 z-50 p-7 transform translate-x-full transition-transform duration-300 ease-in-out" id="drawer">
+    <div class="flex justify-between items-center mb-9">
+      <h2 class="font-serif text-2xl font-black text-black">Меню</h2>
+      <button class="text-3xl text-dark hover:text-gold leading-none" onclick="closeDrawer()">×</button>
+    </div>
+    <ul class="flex flex-col gap-5">
+      <li><a href="./oshxona.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Кухни</a></li>
+      <li><a href="./shkaf.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Шкафы</a></li>
+      <li><a href="./yotoq.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Спальни</a></li>
+      <li><a href="./vanna.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Ванные</a></li>
+      <li><a href="./portfolio.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Портфолио</a></li>
+      <li><a href="./aksiya.html" class="text-lg font-medium text-dark hover:text-gold transition-colors" onclick="closeDrawer()">Акции</a></li>
+    </ul>
+  </div>
+ 
+<!-- PAGE CONTENT -->
+<div class="page-head">
+  <h1>Портфолио</h1>
+  <p>Наши работы — шкафы, изготовленные на заказ</p>
+</div>
+ 
+<div class="filter-bar">
+  <button class="fb active" onclick="setFilter(this,'all')">Все</button>
+  <button class="fb" onclick="setFilter(this,'kupe')">Шкафы-купе</button>
+  <button class="fb" onclick="setFilter(this,'burchak')">Угловые</button>
+  <button class="fb" onclick="setFilter(this,'klassik')">Классик</button>
+  <button class="fb" onclick="setFilter(this,'mini')">Мини</button>
+</div>
+ 
+<div class="results-info" id="info"></div>
+<div class="catalog" id="catalog"></div>
+ 
+<script>
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('drawerOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('drawerOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+ 
+  const items = [
+    {type:'kupe',   name:'Шкаф-купе 3-дверный',      size:'240×60×220 см', price:'5 800 000', old:'7 200 000', badge:'sale', stars:4.8, rev:214, c:['#6b4c3b','#e8ddd5','#c8a96e']},
+    {type:'klassik',name:'Классик Бронза',             size:'200×55×220 см', price:'4 200 000', old:'',          badge:'new',  stars:4.9, rev:87,  c:['#c8a96e','#f5f0e8','#4a3728']},
+    {type:'kupe',   name:'Зеркальный шкаф-купе',      size:'260×60×225 см', price:'6 100 000', old:'',          badge:'top',  stars:5.0, rev:312, c:['#e8e8e8','#c0bdb8','#888']},
+    {type:'burchak',name:'Угловой шкаф-купе',         size:'160×160×220 см',price:'7 400 000', old:'9 000 000', badge:'sale', stars:4.7, rev:156, c:['#4a3728','#d4b896','#8a7f72']},
+    {type:'klassik',name:'Трёхдверный классик',        size:'180×55×215 см', price:'3 900 000', old:'',          badge:'',     stars:4.6, rev:91,  c:['#6b4c3b','#f0ebe4','#c8a96e']},
+    {type:'mini',   name:'Мини-шкаф 2-дверный',       size:'120×45×200 см', price:'2 600 000', old:'3 200 000', badge:'sale', stars:4.4, rev:44,  c:['#fff','#e8e8e8','#6b4c3b']},
+    {type:'kupe',   name:'Премиум шкаф-купе',         size:'300×65×230 см', price:'9 200 000', old:'',          badge:'new',  stars:4.9, rev:128, c:['#1a1916','#3a3834','#c8a96e']},
+    {type:'klassik',name:'Эконом шкаф',               size:'160×50×200 см', price:'1 900 000', old:'2 400 000', badge:'sale', stars:4.3, rev:67,  c:['#e8ddd5','#c8a96e','#6b4c3b']},
+    {type:'burchak',name:'Угловой шкаф Премиум',      size:'180×180×225 см',price:'8 100 000', old:'',          badge:'top',  stars:5.0, rev:203, c:['#c8a96e','#4a3728','#e8ddd5']},
+    {type:'mini',   name:'Мини-шкаф с зеркалом',      size:'100×40×190 см', price:'2 100 000', old:'',          badge:'',     stars:4.5, rev:33,  c:['#f5f0e8','#8a7f72','#4a3728']},
+    {type:'kupe',   name:'Купе с зеркальными панелями',size:'240×60×220 см', price:'6 700 000', old:'8 000 000', badge:'sale', stars:4.8, rev:177, c:['#e8e8e8','#fff','#8a7f72']},
+    {type:'klassik',name:'Классик из массива дерева',  size:'200×55×210 см', price:'4 800 000', old:'',          badge:'new',  stars:4.7, rev:55,  c:['#8a6040','#d4b896','#5a3e28']},
+    {type:'burchak',name:'Угловой 3-дверный',         size:'200×200×230 см',price:'10 500 000',old:'',          badge:'top',  stars:5.0, rev:89,  c:['#4a3728','#c8a96e','#f5f0e8']},
+    {type:'mini',   name:'Мини пластиковый шкаф',     size:'80×35×170 см',  price:'1 200 000', old:'1 600 000', badge:'sale', stars:4.2, rev:28,  c:['#fff','#f0f0f0','#c0bdb8']},
+    {type:'kupe',   name:'Купе 2-дверный',            size:'200×60×220 см', price:'5 100 000', old:'',          badge:'',     stars:4.6, rev:143, c:['#6b4c3b','#e8ddd5','#c8a96e']},
+    {type:'klassik',name:'Тёмно-коричневый шкаф',     size:'180×50×215 см', price:'3 500 000', old:'4 100 000', badge:'sale', stars:4.5, rev:72,  c:['#5a3e28','#8a6040','#d4b896']},
+    {type:'burchak',name:'Мини угловой шкаф',         size:'120×120×200 см',price:'5 600 000', old:'',          badge:'new',  stars:4.8, rev:61,  c:['#c8a96e','#e8ddd5','#4a3728']},
+    {type:'mini',   name:'Мини спальный шкаф',        size:'90×40×185 см',  price:'1 700 000', old:'',          badge:'',     stars:4.4, rev:19,  c:['#e8ddd5','#6b4c3b','#c8a96e']},
+    {type:'kupe',   name:'Купе с металлической рамой', size:'260×65×225 см', price:'7 900 000', old:'9 500 000', badge:'sale', stars:4.9, rev:241, c:['#555','#888','#ccc']},
+    {type:'klassik',name:'Белый классический шкаф',   size:'160×50×200 см', price:'2 900 000', old:'',          badge:'new',  stars:4.7, rev:38,  c:['#fff','#f0f0f0','#ddd']},
+  ];
+ 
+  // Different SVG shapes per type
+  function drawShkaf(c, type) {
+    const [c1, c2, c3] = c;
+    if (type === 'burchak') {
+      return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="200" fill="${c2}" opacity="0.25"/>
+        <rect x="12" y="18" width="105" height="168" rx="2" fill="${c1}" opacity="0.88"/>
+        <rect x="122" y="58" width="68" height="128" rx="2" fill="${c3}" opacity="0.82"/>
+        <rect x="114" y="18" width="9" height="168" fill="${c1}" opacity="0.55"/>
+        <circle cx="114" cy="102" r="5" fill="${c2}" opacity="0.9"/>
+        <rect x="10" y="184" width="180" height="7" rx="2" fill="${c1}" opacity="0.65"/>
+        <rect x="22" y="28" width="85" height="50" rx="1" fill="${c2}" opacity="0.12"/>
+        <rect x="22" y="86" width="85" height="50" rx="1" fill="${c2}" opacity="0.12"/>
+        <rect x="22" y="144" width="85" height="32" rx="1" fill="${c2}" opacity="0.12"/>
+        <rect x="132" y="68" width="48" height="42" rx="1" fill="${c1}" opacity="0.12"/>
+        <rect x="132" y="118" width="48" height="42" rx="1" fill="${c1}" opacity="0.12"/>
+        <rect x="30" y="184" width="8" height="14" rx="1" fill="${c1}" opacity="0.8"/>
+        <rect x="162" y="184" width="8" height="14" rx="1" fill="${c1}" opacity="0.8"/>
+        <rect x="12" y="16" width="178" height="4" rx="1" fill="${c3}" opacity="0.55"/>
+      </svg>`;
+    }
+    if (type === 'mini') {
+      return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="200" fill="${c2}" opacity="0.25"/>
+        <rect x="38" y="22" width="124" height="164" rx="3" fill="${c1}" opacity="0.88"/>
+        <rect x="38" y="22" width="60" height="164" rx="2" fill="${c3}" opacity="0.78"/>
+        <rect x="96" y="22" width="6" height="164" fill="${c1}" opacity="0.5"/>
+        <circle cx="93" cy="104" r="4" fill="${c2}" opacity="0.9"/>
+        <circle cx="104" cy="104" r="4" fill="${c2}" opacity="0.9"/>
+        <rect x="46" y="32" width="44" height="46" rx="1" fill="${c2}" opacity="0.13"/>
+        <rect x="46" y="86" width="44" height="46" rx="1" fill="${c2}" opacity="0.13"/>
+        <rect x="46" y="140" width="44" height="38" rx="1" fill="${c2}" opacity="0.13"/>
+        <rect x="108" y="32" width="44" height="46" rx="1" fill="${c1}" opacity="0.13"/>
+        <rect x="108" y="86" width="44" height="46" rx="1" fill="${c1}" opacity="0.13"/>
+        <rect x="108" y="140" width="44" height="38" rx="1" fill="${c1}" opacity="0.13"/>
+        <rect x="36" y="184" width="128" height="7" rx="2" fill="${c1}" opacity="0.65"/>
+        <rect x="50" y="184" width="7" height="13" rx="1" fill="${c1}" opacity="0.8"/>
+        <rect x="143" y="184" width="7" height="13" rx="1" fill="${c1}" opacity="0.8"/>
+        <rect x="38" y="20" width="124" height="4" rx="1" fill="${c3}" opacity="0.55"/>
+      </svg>`;
+    }
+    // kupe + klassik (default - wide wardrobe)
+    return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="200" height="200" fill="${c2}" opacity="0.25"/>
+      <rect x="18" y="16" width="164" height="170" rx="3" fill="${c1}" opacity="0.11"/>
+      <rect x="20" y="17" width="77" height="168" rx="2" fill="${c1}" opacity="0.88"/>
+      <rect x="103" y="17" width="77" height="168" rx="2" fill="${c3}" opacity="0.80"/>
+      <rect x="97" y="17" width="8" height="168" fill="${c1}" opacity="0.55"/>
+      <circle cx="95" cy="101" r="5" fill="${c2}" opacity="0.92"/>
+      <circle cx="106" cy="101" r="5" fill="${c2}" opacity="0.92"/>
+      <rect x="28" y="26" width="62" height="52" rx="1" fill="${c2}" opacity="0.14"/>
+      <rect x="28" y="86" width="62" height="52" rx="1" fill="${c2}" opacity="0.14"/>
+      <rect x="28" y="146" width="62" height="30" rx="1" fill="${c2}" opacity="0.14"/>
+      <rect x="111" y="26" width="62" height="52" rx="1" fill="${c1}" opacity="0.14"/>
+      <rect x="111" y="86" width="62" height="52" rx="1" fill="${c1}" opacity="0.14"/>
+      <rect x="111" y="146" width="62" height="30" rx="1" fill="${c1}" opacity="0.14"/>
+      <rect x="16" y="183" width="168" height="7" rx="2" fill="${c1}" opacity="0.68"/>
+      <rect x="34" y="183" width="7" height="14" rx="1" fill="${c1}" opacity="0.85"/>
+      <rect x="159" y="183" width="7" height="14" rx="1" fill="${c1}" opacity="0.85"/>
+      <rect x="18" y="14" width="164" height="5" rx="1" fill="${c3}" opacity="0.6"/>
+    </svg>`;
+  }
+ 
+  function starsSVG(r) {
+    let s = '';
+    for (let i = 1; i <= 5; i++) {
+      const f = i <= Math.round(r) ? '#c8a96e' : 'none';
+      s += `<svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="${f}" stroke="#c8a96e" stroke-width="1.5"/></svg>`;
+    }
+    return s;
+  }
+ 
+  function badgeHTML(b) {
+    if (b === 'new')  return '<span class="badge b-new">Новый</span>';
+    if (b === 'sale') return '<span class="badge b-sale">Акция</span>';
+    if (b === 'top')  return '<span class="badge b-top">Топ</span>';
+    return '';
+  }
+ 
+  let currentFilter = 'all';
+ 
+  function setFilter(btn, f) {
+    document.querySelectorAll('.fb').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = f;
+    render();
+  }
+ 
+  function render() {
+    const cat = document.getElementById('catalog');
+    cat.innerHTML = '';
+    const list = currentFilter === 'all' ? items : items.filter(p => p.type === currentFilter);
+    document.getElementById('info').textContent = list.length + ' товаров найдено';
+ 
+    if (list.length === 0) {
+      cat.innerHTML = '<div class="empty"><p>Товары не найдены</p></div>';
+      return;
+    }
+ 
+    list.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const typeLabel = {kupe:'Купе', klassik:'Классик', burchak:'Угловой', mini:'Мини'}[p.type] || p.type;
+      card.innerHTML = `
+        <div class="img-box">
+          ${drawShkaf(p.c, p.type)}
+          ${badgeHTML(p.badge)}
+          <button class="fav-btn" aria-label="В избранное">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="card-info">
+          <div class="card-type">${typeLabel}</div>
+          <div class="card-name">${p.name}</div>
+          <div class="card-size">${p.size}</div>
+          <div class="card-bottom">
+            <div>
+              <span class="card-price">${p.price} сум</span>
+              ${p.old ? `<span class="card-old">${p.old}</span>` : ''}
+            </div>
+            <div class="stars">${starsSVG(p.stars)}<span>(${p.rev})</span></div>
+          </div>
+          <button class="add-btn">Добавить в корзину</button>
+        </div>
+      `;
+      cat.appendChild(card);
+    });
+  }
+ 
+  render();
+</script>
+ 
+</body>
+</html>

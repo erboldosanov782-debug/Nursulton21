@@ -1,0 +1,218 @@
+  <!DOCTYPE html>
+  <html lang="ru">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEFF Studio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-white text-gray-900">
+
+    <!-- HEADER -->
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-8 flex items-center justify-between gap-4 h-[68px]">
+
+    <a href="../index.html" class="font-serif text-2xl font-bold text-gray-900 tracking-wide no-underline">
+      NEFF
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="./oshxona.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Кухни</a>
+      <a href="./shkaf.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Шкафы</a>
+      <a href="./yotoq.html"   class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Спальни</a>
+      <a href="./vanna.html"    class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Ванные</a>
+      <a href="./portifilio.html" class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Портфолио</a>
+      <a href="./aksiya.html"     class="text-sm font-medium text-gray-400 hover:text-gray-900 transition-colors">Акции</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.remove('hidden'); document.getElementById('modalOverlay').classList.add('flex')"
+        class="bg-pink-400 hover:bg-pink-300 text-gray-900 font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors whitespace-nowrap"
+      >
+        Заказать
+      </button>
+
+      <button
+        onclick="document.getElementById('drawer').classList.remove('translate-x-full')"
+        class="flex md:hidden p-1"
+        aria-label="Открыть меню"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- MODAL -->
+<div
+  id="modalOverlay"
+  class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50"
+  onclick="if(event.target===this){ this.classList.add('hidden'); this.classList.remove('flex') }"
+>
+  <div class="bg-white rounded-2xl shadow-2xl w-[calc(100vw-16px)] max-w-md overflow-hidden">
+
+    <div class="p-8 pb-5">
+      <h2 class="font-serif text-2xl font-bold text-center mb-6 text-gray-900">Войти</h2>
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Email</label>
+      <input
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <label class="block text-xs font-medium text-gray-400 mb-1">Пароль</label>
+      <input
+        type="password"
+        autocomplete="current-password"
+        placeholder="••••••••"
+        class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 outline-none mb-4 bg-white focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100 transition"
+      />
+
+      <button class="w-full bg-gray-900 hover:bg-gray-700 text-white font-semibold text-sm py-3 rounded-lg cursor-pointer transition-colors">
+        Войти
+      </button>
+    </div>
+
+    <div class="bg-gray-50 px-6 py-3.5 flex justify-end border-t border-gray-100">
+      <button
+        onclick="document.getElementById('modalOverlay').classList.add('hidden'); document.getElementById('modalOverlay').classList.remove('flex')"
+        class="bg-red-600 hover:bg-red-700 text-white font-semibold text-sm px-5 py-2 rounded-lg cursor-pointer transition-colors"
+      >
+        Закрыть
+      </button>
+    </div>
+
+  </div>
+</div>
+
+    <!-- DRAWER (Flowbite) -->
+    <div
+      id="drawer-right-example"
+      class="fixed top-0 right-0 z-40 h-screen p-6 overflow-y-auto transition-transform translate-x-full bg-white w-80"
+      tabindex="-1"
+    >
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-2xl font-bold">Меню</h2>
+        <button
+          type="button"
+          data-drawer-hide="drawer-right-example"
+          aria-controls="drawer-right-example"
+          class="text-black text-3xl leading-none"
+        >×</button>
+      </div>
+
+      <ul class="flex flex-col gap-6 text-[22px] text-black">
+        <li><a href="./Кухни.html">Кухни</a></li>
+        <li><a href="./Шкафы.html">Шкафы</a></li>
+        <li><a href="./Спальни.html">Спальни</a></li>
+        <li><a href="./Ванные.html">Ванные</a></li>
+        <li><a href="./Портфолио.html">Портфолио</a></li>
+        <li><a href="./Акции.html">Акции</a></li>
+
+      </ul>
+    </div>
+
+    <!-- HERO -->
+    <section class="max-w-6xl mx-auto px-4 py-10">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+
+        <!-- LEFT -->
+        <div>
+          <h2 class="text-4xl font-bold leading-tight uppercase">
+            Где купить кухню в г. Москва
+          </h2>
+
+          <p class="mt-6 text-gray-600 leading-7">
+            Бесплатный дизайн-проект и профессиональная консультация
+            по подбору кухни вашей мечты.
+          </p>
+
+          <div class="mt-8 flex gap-4">
+            <button class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-lg transition">
+              Оставить заявку
+            </button>
+            <button class="border border-gray-300 hover:bg-gray-100 px-6 py-3 rounded-lg transition">
+              Подробнее
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="relative">
+          <img
+            src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1200"
+            class="rounded-2xl shadow-xl"
+            alt=""
+          />
+
+          <!-- CARD — mobildo yashirinadi -->
+          <div class="absolute bottom-6 right-6 bg-white p-5 rounded-2xl shadow-2xl w-72 hidden md:block">
+            <h3 class="font-semibold text-lg">Бесплатный дизайн-проект</h3>
+            <p class="text-sm text-gray-500 mt-2">Оставьте номер телефона и мы вам перезвоним</p>
+            <input
+              type="text"
+              placeholder="+7 (999) 999-99-99"
+              class="w-full border rounded-lg px-4 py-3 mt-4 outline-none focus:ring-2 focus:ring-teal-500"
+            />
+            <button class="w-full bg-teal-500 hover:bg-teal-600 text-white py-3 rounded-lg mt-4 transition">
+              Отправить
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="bg-gray-50 py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-8">
+
+          <div class="bg-white p-6 rounded-2xl shadow-sm">
+            <div class="text-teal-500 text-3xl font-bold">01</div>
+            <h3 class="mt-4 text-xl font-semibold">Индивидуальный дизайн</h3>
+            <p class="mt-3 text-gray-600">Создаем кухни под ваш интерьер и пожелания.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-sm">
+            <div class="text-teal-500 text-3xl font-bold">02</div>
+            <h3 class="mt-4 text-xl font-semibold">Бесплатный замер</h3>
+            <p class="mt-3 text-gray-600">Специалист приедет и выполнит точные замеры.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-sm">
+            <div class="text-teal-500 text-3xl font-bold">03</div>
+            <h3 class="mt-4 text-xl font-semibold">Быстрая установка</h3>
+            <p class="mt-3 text-gray-600">Установка кухни за короткие сроки с гарантией.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t py-8">
+      <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4 text-gray-500 text-sm">
+        <div>© 2026 NEFF Studio</div>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-black">О компании</a>
+          <a href="#" class="hover:text-black">Контакты</a>
+          <a href="#" class="hover:text-black">Политика</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+  </body>
+  </html>
